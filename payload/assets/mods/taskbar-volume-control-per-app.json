@@ -1,0 +1,10 @@
+{
+  "volumeChangeStep": 10,
+  "ctrlClickToMute": 1,
+  "middleClickToMute": 0,
+  "ctrlScrollVolumeChange": 0,
+  "touchpadScroll": 0,
+  "terseFormat": 0,
+  "tooltipColor": "",
+  "noAutomaticMuteToggle": 0
+}

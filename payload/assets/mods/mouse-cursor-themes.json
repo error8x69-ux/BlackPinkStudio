@@ -1,0 +1,13 @@
+{
+  "theme": "neon_pink",
+  "arrowStyle": "classic",
+  "cursorScale": 100,
+  "glow": 0,
+  "outlineThickness": 100,
+  "crispEdges": 1,
+  "contrastEdge": 0,
+  "animateBusy": 1,
+  "customFill": "#ffffff",
+  "customOutline": "#000000",
+  "customGlow": "#00aaff"
+}

@@ -1,0 +1,10 @@
+{
+  "taskbarLocation": "right",
+  "TaskbarWidth": 48,
+  "taskbarLocationSecondary": "sameAsPrimary",
+  "jumpListAlignment": "top",
+  "startMenuAlignment": "windowsDefault",
+  "startMenuAnimationAdjust": 0,
+  "clockContainerHeight": 0,
+  "useNativeTaskbar": 1
+}

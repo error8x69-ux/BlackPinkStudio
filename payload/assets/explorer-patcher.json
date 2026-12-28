@@ -1,0 +1,38 @@
+[
+  {
+    "value": 1,
+    "path": "Software\\ExplorerPatcher",
+    "name": "FileExplorerCommandUI",
+    "kind": "DWord"
+  },
+  {
+    "value": 0,
+    "path": "Software\\ExplorerPatcher",
+    "name": "OldTaskbar",
+    "kind": "DWord"
+  },
+  {
+    "value": 1,
+    "path": "Software\\ExplorerPatcher",
+    "name": "OrbStyle",
+    "kind": "DWord"
+  },
+  {
+    "value": 1,
+    "path": "Software\\ExplorerPatcher",
+    "name": "HideExplorerSearchBar",
+    "kind": "DWord"
+  },
+  {
+    "value": 1,
+    "path": "Software\\ExplorerPatcher",
+    "name": "StartDocked_DisableRecommendedSection",
+    "kind": "DWord"
+  },
+  {
+    "value": 0,
+    "path": "Software\\ExplorerPatcher",
+    "name": "StartUI_ShowMoreTiles",
+    "kind": "DWord"
+  }
+]

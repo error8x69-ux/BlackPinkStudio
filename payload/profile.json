@@ -1,0 +1,634 @@
+﻿{
+    "schema":  1,
+    "components":  [
+                       {
+                           "id":  "palette",
+                           "name":  "Windows-Farben",
+                           "default":  true,
+                           "description":  "Dunkler Modus und dein Pink 255, 0, 70 für Windows.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "theme",
+                           "name":  "BlackPink-Windows-Design",
+                           "default":  false,
+                           "description":  "Dunkles Windows-Design mit Pink #FF0046 und eigenem Hintergrundbild.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "wallpaper",
+                           "name":  "Black Pink Hintergrundbild",
+                           "default":  false,
+                           "description":  "Originales Hintergrundbild des Black-Pink-Pakets.",
+                           "snapshot":  false
+                       },
+                       {
+                           "id":  "explorer-classic",
+                           "name":  "Klassisches Explorer-Menüband",
+                           "default":  false,
+                           "description":  "ExplorerPatcher mit deinem Menüband, Suchleiste und Explorer-Verhalten.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "windows-text",
+                           "name":  "Windows-Schrift in Pink",
+                           "default":  true,
+                           "description":  "Pinke Schrift für Explorer und Task-Manager.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "explorer",
+                           "name":  "Explorer schwarz-pink",
+                           "default":  true,
+                           "description":  "Explorer-Flächen, Texte und Scrollleisten; modernes Kontextmenü.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "menus",
+                           "name":  "Klassische Kontextmenüs",
+                           "default":  true,
+                           "description":  "Schwarz, helle pinke Schrift, dunkelpinke Auswahl und Untermenüs.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "startmenu",
+                           "name":  "Startmenü",
+                           "default":  true,
+                           "description":  "Schwarzes Startmenü mit pinker Schrift.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "settings",
+                           "name":  "Windows-Einstellungen",
+                           "default":  true,
+                           "description":  "Schwarze Einstellungen mit pinken Texten.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "taskmanager",
+                           "name":  "Task-Manager",
+                           "default":  true,
+                           "description":  "Bewährter Schwarz-Pink-Stil ohne die fehlerhaften Navigations-Hooks.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "notifications",
+                           "name":  "Schnellmenüs \u0026 Benachrichtigungen",
+                           "default":  true,
+                           "description":  "Schwarze Schnellmenüs, Audiomixer und Benachrichtigungen mit pinken Reglern, Symbolen und Texten.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "taskbar",
+                           "name":  "Taskleisten-Design",
+                           "default":  true,
+                           "description":  "Pinke Taskleistensymbole, schwarze Lautstärke-/Helligkeitseinblendung, Tooltips und Infobereich-Popups.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "taskbar-position",
+                           "name":  "Taskleiste rechts + automatisch ausblenden",
+                           "default":  true,
+                           "description":  "Deine rechte Taskleiste mit Auto-Hide, ohne Monitorauflösung zu importieren.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "autohide-speed",
+                           "name":  "Taskleisten-Animation",
+                           "default":  true,
+                           "description":  "Deine Geschwindigkeit für das automatische Ausblenden.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "volume",
+                           "name":  "Lautstärke per Mausrad",
+                           "default":  true,
+                           "description":  "Lautstärke einzelner Apps über die Taskleistenschaltflächen ändern.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "tray-layout",
+                           "name":  "Infobereich aufräumen",
+                           "default":  true,
+                           "description":  "Deine Auswahl sichtbarer Windows-Systemsymbole.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "tray-icons",
+                           "name":  "Pinke App-Symbole im Infobereich",
+                           "default":  true,
+                           "description":  "Steam, ChatGPT, JDownloader und weitere unterstützte Apps.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "shortcuts",
+                           "name":  "Pinke Programmverknüpfungen",
+                           "default":  true,
+                           "description":  "Neue Verknüpfungen mit passenden Symbolen für installierte Apps. Vorhandene Anheftungen werden nicht blind übernommen.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "system-icons",
+                           "name":  "Black Pink System-Iconpack",
+                           "default":  false,
+                           "description":  "Eigene pinke Ordner-, Laufwerks-, Papierkorb-, Dateityp- und Explorer-Symbole.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "jd-style",
+                           "name":  "JDownloader schwarz-pink",
+                           "default":  true,
+                           "description":  "Schwarze Oberfläche, sichtbare Auswahl und pinke Plus-/Minus-Symbole.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "jd-progress",
+                           "name":  "JDownloader Fortschritt + Trenner",
+                           "default":  true,
+                           "description":  "Sichtbare Balken, durchgehend pinke Prozentzahlen und dezente Spaltentrenner. Prüft die betroffenen Klassen vor dem Patchen.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "explorer-help",
+                           "name":  "Explorer ohne Hilfe-Schaltfläche",
+                           "default":  false,
+                           "description":  "Entfernt die Hilfe-Schaltfläche und blockiert F1 nur im Explorer.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "explorer-gpu",
+                           "name":  "Explorer mit GPU-Darstellung",
+                           "default":  false,
+                           "description":  "Deine beschleunigte Datei- und Ordnerdarstellung.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "cursor",
+                           "name":  "Cursor-Anpassung",
+                           "default":  false,
+                           "description":  "Gesicherte Windhawk-Cursor-Konfiguration.",
+                           "snapshot":  true
+                       },
+                       {
+                           "id":  "search-exclusions",
+                           "name":  "Ordner aus Windows-Suche ausblenden",
+                           "description":  "Schließt einen gewählten Ordner samt Unterordnern aus dem Windows-Suchindex aus. Dateiinhalte bleiben erhalten.",
+                           "default":  false,
+                           "snapshot":  false
+                       },
+                       {
+                           "description":  "Schwarzer Mixer mit pinker Titelleiste, Reglern, Symbolen und Beschriftungen für SndVol.exe.",
+                           "id":  "classic-mixer",
+                           "name":  "Klassischer Lautstärkemixer",
+                           "default":  false,
+                           "snapshot":  true
+                       },
+                       {
+                           "default":  true,
+                           "name":  "Schwarzer Desktop",
+                           "id":  "desktop-black",
+                           "description":  "Einfarbig schwarzer Desktop wie auf dem Referenz-PC.",
+                           "snapshot":  true
+                       },
+                       {
+                           "default":  true,
+                           "name":  "Explorer-Symbole Start und Galerie",
+                           "id":  "explorer-navigation-icons",
+                           "description":  "Dunkelgraues Start- und Galerie-Symbol mit Akzent #FF0046.",
+                           "snapshot":  true
+                       },
+                       {
+                           "default":  true,
+                           "name":  "MPC-HC in Grau und Pink",
+                           "id":  "mpc-icon",
+                           "description":  "Ersetzt das Symbol am offenen MPC-HC-Fenster und in der Taskleiste. Benötigt MPC-HC x64.",
+                           "snapshot":  true
+                       },
+                       {
+                           "default":  false,
+                           "name":  "Pinke Fensterränder \u0026 schwarze Titelleisten",
+                           "id":  "caption-colors",
+                           "description":  "Pinke Ränder und schwarze Standard-Titelleisten mit pinker Schrift. Startet bei der nächsten Anmeldung und nimmt die Farben bei einem Fehler zurück.",
+                           "snapshot":  true
+                       }
+                   ],
+    "pink":  "#FF0046",
+    "snapshotDate":  "2026-12-13T10:43:02.220287+01:00",
+    "dependencies":  [
+                         {
+                             "sha256":  "fd17e069bf60bba069b40b08801f9d1482f3538274d2de5097ee9af73ae03d83",
+                             "source":  "https://github.com/ramensoftware/windhawk/releases/download/2.0.0-beta.1/windhawk_setup_offline.exe",
+                             "name":  "Windhawk",
+                             "version":  "2.0.0-beta.1",
+                             "file":  "installers/windhawk_setup_offline.exe"
+                         },
+                         {
+                             "sha256":  "25de01dfb87fb98f7b41ed64e079db9d5e827f57032a307375182bbc5c6e03cc",
+                             "source":  "https://github.com/valinet/ExplorerPatcher/releases/download/26100.9711.71.3/ep_setup.exe",
+                             "name":  "ExplorerPatcher",
+                             "version":  "26100.9711.71.3",
+                             "file":  "installers/ep_setup.exe"
+                         }
+                     ],
+    "version":  "1.2.0",
+    "themeVariants":  [
+                          "Black Pink1",
+                          "Black Pink2",
+                          "Black Pink3",
+                          "Black Pink4"
+                      ],
+    "taskmgrVersion":  "10.0.26100.10248 (WinBuild.160101.0800)",
+    "product":  "BlackPink Studio",
+    "blockedMods":  [
+                        "local@pink-caption-buttons",
+                        "local@pink-window-frames",
+                        "dwm-eotf-gamma",
+                        "local@weather-taskbar-pink",
+                        "local@explorer-control-icon-trace"
+                    ],
+    "windows":  {
+                    "build":  26300,
+                    "architecture":  "x64",
+                    "ubr":  10251
+                },
+    "mods":  [
+                 {
+                     "component":  "explorer-help",
+                     "version":  "1.0",
+                     "originalId":  "explorer-no-help",
+                     "settings":  "assets/mods/explorer-no-help.json",
+                     "source":  "assets/mods/explorer-no-help.wh.cpp",
+                     "id":  "local@blackpinkstudio-explorer-no-help",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "explorer-gpu",
+                     "version":  "1.1.1",
+                     "originalId":  "gpu-accelerated-explorer-view",
+                     "settings":  "assets/mods/gpu-accelerated-explorer-view.json",
+                     "source":  "assets/mods/gpu-accelerated-explorer-view.wh.cpp",
+                     "id":  "local@blackpinkstudio-gpu-accelerated-explorer-view",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "menus",
+                     "version":  "1.2",
+                     "originalId":  "local@classic-menu-black-pink",
+                     "settings":  "assets/mods/classic-menu-black-pink.json",
+                     "source":  "assets/mods/classic-menu-black-pink.wh.cpp",
+                     "id":  "local@blackpinkstudio-classic-menu-black-pink",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "explorer",
+                     "version":  "1.2",
+                     "originalId":  "local@explorer-pink-scrollbars",
+                     "settings":  "assets/mods/explorer-pink-scrollbars.json",
+                     "source":  "assets/mods/explorer-pink-scrollbars.wh.cpp",
+                     "id":  "local@blackpinkstudio-explorer-pink-scrollbars",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "tray-icons",
+                     "version":  "1.0",
+                     "originalId":  "local@pink-tray-icons",
+                     "settings":  "assets/mods/pink-tray-icons.json",
+                     "source":  "assets/mods/pink-tray-icons.wh.cpp",
+                     "id":  "local@blackpinkstudio-pink-tray-icons",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "tray-icons",
+                     "version":  "1.0",
+                     "originalId":  "local@steam-tray-pink",
+                     "settings":  "assets/mods/steam-tray-pink.json",
+                     "source":  "assets/mods/steam-tray-pink.wh.cpp",
+                     "id":  "local@blackpinkstudio-steam-tray-pink",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "taskmanager",
+                     "version":  "1.9",
+                     "originalId":  "local@task-manager-complete-pink",
+                     "settings":  "assets/mods/task-manager-complete-pink.json",
+                     "source":  "assets/mods/task-manager-complete-pink.wh.cpp",
+                     "id":  "local@blackpinkstudio-task-manager-complete-pink",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "taskmanager",
+                     "version":  "1.2.3",
+                     "originalId":  "local@task-manager-xaml-pink",
+                     "settings":  "assets/mods/task-manager-xaml-pink.json",
+                     "source":  "assets/mods/task-manager-xaml-pink.wh.cpp",
+                     "id":  "local@blackpinkstudio-task-manager-xaml-pink",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "windows-text",
+                     "version":  "1.2",
+                     "originalId":  "local@windows-pink-text",
+                     "settings":  "assets/mods/windows-pink-text.json",
+                     "source":  "assets/mods/windows-pink-text.wh.cpp",
+                     "id":  "local@blackpinkstudio-windows-pink-text",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "cursor",
+                     "version":  "1.0",
+                     "originalId":  "mouse-cursor-themes",
+                     "settings":  "assets/mods/mouse-cursor-themes.json",
+                     "source":  "assets/mods/mouse-cursor-themes.wh.cpp",
+                     "id":  "local@blackpinkstudio-mouse-cursor-themes",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "autohide-speed",
+                     "version":  "1.2",
+                     "originalId":  "taskbar-auto-hide-speed",
+                     "settings":  "assets/mods/taskbar-auto-hide-speed.json",
+                     "source":  "assets/mods/taskbar-auto-hide-speed.wh.cpp",
+                     "id":  "local@blackpinkstudio-taskbar-auto-hide-speed",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "tray-layout",
+                     "version":  "1.3.2",
+                     "originalId":  "taskbar-tray-system-icon-tweaks",
+                     "settings":  "assets/mods/taskbar-tray-system-icon-tweaks.json",
+                     "source":  "assets/mods/taskbar-tray-system-icon-tweaks.wh.cpp",
+                     "id":  "local@blackpinkstudio-taskbar-tray-system-icon-tweaks",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "taskbar-position",
+                     "version":  "1.5.1",
+                     "originalId":  "taskbar-vertical",
+                     "settings":  "assets/mods/taskbar-vertical.json",
+                     "source":  "assets/mods/taskbar-vertical.wh.cpp",
+                     "id":  "local@blackpinkstudio-taskbar-vertical",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "volume",
+                     "version":  "1.2",
+                     "originalId":  "taskbar-volume-control-per-app",
+                     "settings":  "assets/mods/taskbar-volume-control-per-app.json",
+                     "source":  "assets/mods/taskbar-volume-control-per-app.wh.cpp",
+                     "id":  "local@blackpinkstudio-taskbar-volume-control-per-app",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "explorer",
+                     "version":  "1.7.2",
+                     "originalId":  "windows-11-file-explorer-styler",
+                     "settings":  "assets/mods/windows-11-file-explorer-styler.json",
+                     "source":  "assets/mods/windows-11-file-explorer-styler.wh.cpp",
+                     "id":  "local@blackpinkstudio-windows-11-file-explorer-styler",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "notifications",
+                     "version":  "1.8",
+                     "originalId":  "windows-11-notification-center-styler",
+                     "settings":  "assets/mods/windows-11-notification-center-styler.json",
+                     "source":  "assets/mods/windows-11-notification-center-styler.wh.cpp",
+                     "id":  "local@blackpinkstudio-windows-11-notification-center-styler",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "settings",
+                     "version":  "1.2.1",
+                     "originalId":  "windows-11-settings-styler",
+                     "settings":  "assets/mods/windows-11-settings-styler.json",
+                     "source":  "assets/mods/windows-11-settings-styler.wh.cpp",
+                     "id":  "local@blackpinkstudio-windows-11-settings-styler",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "startmenu",
+                     "version":  "1.8",
+                     "originalId":  "windows-11-start-menu-styler",
+                     "settings":  "assets/mods/windows-11-start-menu-styler.json",
+                     "source":  "assets/mods/windows-11-start-menu-styler.wh.cpp",
+                     "id":  "local@blackpinkstudio-windows-11-start-menu-styler",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "component":  "taskbar",
+                     "version":  "1.11.2",
+                     "originalId":  "windows-11-taskbar-styler",
+                     "settings":  "assets/mods/windows-11-taskbar-styler.json",
+                     "source":  "assets/mods/windows-11-taskbar-styler.wh.cpp",
+                     "id":  "local@blackpinkstudio-windows-11-taskbar-styler",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                }
+                 },
+                 {
+                     "originalId":  "local@mixer-pink",
+                     "source":  "assets/mods/mixer-pink.wh.cpp",
+                     "version":  "1.4",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                },
+                     "component":  "classic-mixer",
+                     "id":  "local@blackpinkstudio-mixer-pink",
+                     "settings":  "assets/mods/mixer-pink.json"
+                 },
+                 {
+                     "id":  "local@blackpinkstudio-mpc-window-icon",
+                     "version":  "1.1",
+                     "originalId":  "local@mpc-window-icon",
+                     "source":  "assets/mods/mpc-window-icon.wh.cpp",
+                     "config":  {
+                                    "includeExcludeCustomOnly":  false,
+                                    "patternsMatchCriticalSystemProcesses":  false,
+                                    "excludeCustom":  [
+
+                                                      ],
+                                    "includeCustom":  [
+
+                                                      ]
+                                },
+                     "component":  "mpc-icon",
+                     "settings":  "assets/mods/mpc-window-icon.json"
+                 }
+             ]
+}

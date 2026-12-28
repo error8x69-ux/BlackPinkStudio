@@ -1,0 +1,230 @@
+[
+  {
+    "value": "0 0 0",
+    "path": "Control Panel\\Colors",
+    "name": "ActiveBorder",
+    "kind": "String"
+  },
+  {
+    "value": "0 0 0",
+    "path": "Control Panel\\Colors",
+    "name": "ActiveTitle",
+    "kind": "String"
+  },
+  {
+    "value": "33 33 33",
+    "path": "Control Panel\\Colors",
+    "name": "AppWorkspace",
+    "kind": "String"
+  },
+  {
+    "value": "0 0 0",
+    "path": "Control Panel\\Colors",
+    "name": "Background",
+    "kind": "String"
+  },
+  {
+    "value": "25 25 25",
+    "path": "Control Panel\\Colors",
+    "name": "ButtonAlternateFace",
+    "kind": "String"
+  },
+  {
+    "value": "15 15 15",
+    "path": "Control Panel\\Colors",
+    "name": "ButtonDkShadow",
+    "kind": "String"
+  },
+  {
+    "value": "0 0 0",
+    "path": "Control Panel\\Colors",
+    "name": "ButtonFace",
+    "kind": "String"
+  },
+  {
+    "value": "18 18 18",
+    "path": "Control Panel\\Colors",
+    "name": "ButtonHilight",
+    "kind": "String"
+  },
+  {
+    "value": "45 45 45",
+    "path": "Control Panel\\Colors",
+    "name": "ButtonLight",
+    "kind": "String"
+  },
+  {
+    "value": "17 17 17",
+    "path": "Control Panel\\Colors",
+    "name": "ButtonShadow",
+    "kind": "String"
+  },
+  {
+    "value": "255 0 70",
+    "path": "Control Panel\\Colors",
+    "name": "ButtonText",
+    "kind": "String"
+  },
+  {
+    "value": "11 11 11",
+    "path": "Control Panel\\Colors",
+    "name": "GradientActiveTitle",
+    "kind": "String"
+  },
+  {
+    "value": "0 0 0",
+    "path": "Control Panel\\Colors",
+    "name": "GradientInactiveTitle",
+    "kind": "String"
+  },
+  {
+    "value": "128 0 35",
+    "path": "Control Panel\\Colors",
+    "name": "GrayText",
+    "kind": "String"
+  },
+  {
+    "value": "176 174 174",
+    "path": "Control Panel\\Colors",
+    "name": "Hilight",
+    "kind": "String"
+  },
+  {
+    "value": "25 25 25",
+    "path": "Control Panel\\Colors",
+    "name": "HilightText",
+    "kind": "String"
+  },
+  {
+    "value": "255 0 70",
+    "path": "Control Panel\\Colors",
+    "name": "HotTrackingColor",
+    "kind": "String"
+  },
+  {
+    "value": "0 0 0",
+    "path": "Control Panel\\Colors",
+    "name": "InactiveBorder",
+    "kind": "String"
+  },
+  {
+    "value": "0 0 0",
+    "path": "Control Panel\\Colors",
+    "name": "InactiveTitle",
+    "kind": "String"
+  },
+  {
+    "value": "255 0 70",
+    "path": "Control Panel\\Colors",
+    "name": "InactiveTitleText",
+    "kind": "String"
+  },
+  {
+    "value": "255 0 70",
+    "path": "Control Panel\\Colors",
+    "name": "InfoText",
+    "kind": "String"
+  },
+  {
+    "value": "25 25 25",
+    "path": "Control Panel\\Colors",
+    "name": "InfoWindow",
+    "kind": "String"
+  },
+  {
+    "value": "11 11 11",
+    "path": "Control Panel\\Colors",
+    "name": "Menu",
+    "kind": "String"
+  },
+  {
+    "value": "25 25 25",
+    "path": "Control Panel\\Colors",
+    "name": "MenuBar",
+    "kind": "String"
+  },
+  {
+    "value": "82 82 82",
+    "path": "Control Panel\\Colors",
+    "name": "MenuHilight",
+    "kind": "String"
+  },
+  {
+    "value": "255 0 70",
+    "path": "Control Panel\\Colors",
+    "name": "MenuText",
+    "kind": "String"
+  },
+  {
+    "value": "11 11 11",
+    "path": "Control Panel\\Colors",
+    "name": "Scrollbar",
+    "kind": "String"
+  },
+  {
+    "value": "255 0 70",
+    "path": "Control Panel\\Colors",
+    "name": "TitleText",
+    "kind": "String"
+  },
+  {
+    "value": "0 0 0",
+    "path": "Control Panel\\Colors",
+    "name": "Window",
+    "kind": "String"
+  },
+  {
+    "value": "33 33 33",
+    "path": "Control Panel\\Colors",
+    "name": "WindowFrame",
+    "kind": "String"
+  },
+  {
+    "value": "255 0 70",
+    "path": "Control Panel\\Colors",
+    "name": "WindowText",
+    "kind": "String"
+  },
+  {
+    "value": 0,
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+    "name": "ColorPrevalence",
+    "kind": "DWord"
+  },
+  {
+    "value": 1,
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+    "name": "EnableTransparency",
+    "kind": "DWord"
+  },
+  {
+    "value": 0,
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+    "name": "AppsUseLightTheme",
+    "kind": "DWord"
+  },
+  {
+    "value": 0,
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+    "name": "SystemUsesLightTheme",
+    "kind": "DWord"
+  },
+  {
+    "value": "/5GkAP9jhAD/E00A8wA+ANEAMACmAB8AdAALAIgXmAA=",
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Accent",
+    "name": "AccentPalette",
+    "kind": "Binary"
+  },
+  {
+    "value": -13631279,
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Accent",
+    "name": "StartColorMenu",
+    "kind": "DWord"
+  },
+  {
+    "value": -12189441,
+    "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Accent",
+    "name": "AccentColorMenu",
+    "kind": "DWord"
+  }
+]
