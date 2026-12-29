@@ -20,7 +20,7 @@ $helperFolder=Join-Path $payload 'assets/helpers'
 [IO.Directory]::CreateDirectory($helperFolder)|Out-Null
 $oldHelper=Join-Path $helperFolder 'BlackPinkCaptionColors.exe'
 if(Test-Path -LiteralPath $oldHelper){Remove-Item -LiteralPath $oldHelper}
-& $csc /nologo /target:winexe /platform:x64 /optimize+ /r:System.Windows.Forms.dll ('/out:'+(Join-Path $helperFolder 'PinkWindowChrome.exe')) (Join-Path $root 'src/CaptionColors.cs')
+& $csc /nologo /target:winexe /platform:x64 /optimize+ /r:System.Windows.Forms.dll ('/out:'+(Join-Path $helperFolder 'PinkWindowChrome.exe')) (Join-Path $root 'src/CaptionColors.cs') (Join-Path $root 'src/Native.cs')
 if($LASTEXITCODE){throw 'Caption tool compilation failed.'}
 foreach($name in @('Native.cs','PeResources.cs','Studio.xaml','WindowsSearchScope.cs')){Copy-Item -LiteralPath (Join-Path $root ('src/'+$name)) -Destination (Join-Path $payload $name) -Force}
 $engine=Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'src/Engine.ps1')

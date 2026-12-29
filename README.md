@@ -1,4 +1,4 @@
-# BlackPink Studio
+﻿# BlackPink Studio
 
 Portables Tool für Windows 11 x64. Es richtet Windows und unterstützte Programme in Schwarz und **RGB 255, 0, 70** ein. Jede Karte lässt sich einzeln wählen und über die Sicherungen zurücknehmen.
 
@@ -18,6 +18,8 @@ App-Anpassungen setzen die jeweilige App voraus. JDownloader für die Anpassung 
 - JDownloader mit sichtbarer Auswahl, pinken Plus-/Minus-Symbolen, Fortschrittsbalken, Prozentzahlen und dezenten Spaltentrennern. Studio generiert die geänderten Klassen lokal aus kompatiblen, unsignierten JARs. Die Fortschrittsoption verwendet Java mit Compiler-Modul.
 - App-Symbole, klassische Explorer-Optionen, Mauszeiger, Lautstärkesteuerung per Mausrad und optionalen Suchausschluss.
 
+Auf frischen JDownloader-Installationen richtet Studio die pinken Prozentzahlen und Trenner sofort ein. Für die Balkengrafik JDownloader einmal starten und dessen Angebot zum Installieren des BlackEye-Designs annehmen. JDownloader anschließend schließen und die Fortschrittsoption erneut anwenden.
+
 Windows- und App-Updates können die Kompatibilität verändern. Studio zeigt verfügbare Karten in der Prüfung an. Ein Wechsel zu einer neueren JDownloader-Version kann aktualisierte Patch-Eingaben erfordern. Apps mit eigener Titelleiste zeichnen diese weiterhin selbst.
 
 ## Build und Tests
@@ -29,6 +31,6 @@ In Windows PowerShell aus dem Repository ausführen:
 .\tests\Run-Tests.ps1
 ~~~
 
-Die EXE liegt im Ordner dist. Tests für die JDownloader-Fortschrittsanpassung akzeptieren mit -JDownloaderFixtures einen lokalen Ordner mit kompatiblen Originaldateien Core.jar und syntheticaBlackEye.jar. Eine vollständige Installation auf einem frisch aufgesetzten Windows wurde für diesen Release noch nicht durchgeführt.
+Die EXE liegt im Ordner dist. Tests für die JDownloader-Fortschrittsanpassung akzeptieren mit -JDownloaderFixtures einen lokalen Ordner mit kompatiblen Originaldateien Core.jar und syntheticaBlackEye.jar. Der öffentliche Build wurde in einer frisch eingerichteten Windows-11-Enterprise-VM (26H2, Build 26300) getestet. Der erste Lauf hat den fehlenden Windhawk-Compiler aufgedeckt. Im korrigierten Lauf wurden alle 25 auf dem Basissystem angebotenen Komplettprofil-Komponenten angewendet. MPC-HC, JDownloader und ein Suchausschluss wurden zusätzlich geprüft.
 
 Die [Drittanbieterhinweise](THIRD-PARTY-NOTICES.md) benennen Quellen und Lizenzen der eingebundenen Komponenten.

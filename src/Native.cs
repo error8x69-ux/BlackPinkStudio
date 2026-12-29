@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
@@ -31,6 +31,7 @@ public static class BpsNative {
  [StructLayout(LayoutKind.Sequential)] struct AppBarData {public uint Size;public IntPtr Hwnd;public uint CallbackMessage,Edge;public Rect Rect;public IntPtr Param;}
  [DllImport("shell32")] static extern UIntPtr SHAppBarMessage(uint message,ref AppBarData data);
  [DllImport("user32",CharSet=CharSet.Unicode)] static extern IntPtr FindWindow(string cls,string title);
+ public static bool HasTaskbar(){return FindWindow("Shell_TrayWnd",null)!=IntPtr.Zero;}
  public static int GetAutoHide(){var d=new AppBarData();d.Size=(uint)Marshal.SizeOf(typeof(AppBarData));return (int)(SHAppBarMessage(4,ref d).ToUInt64()&1);}
  public static void SetAutoHide(bool enabled){var d=new AppBarData();d.Size=(uint)Marshal.SizeOf(typeof(AppBarData));d.Hwnd=FindWindow("Shell_TrayWnd",null);ulong state=SHAppBarMessage(4,ref d).ToUInt64();d.Param=new IntPtr((long)((state&~1UL)|(enabled?1UL:0UL)));SHAppBarMessage(10,ref d);}
  [DllImport("shell32")] public static extern void SHChangeNotify(uint ev,uint flags,IntPtr one,IntPtr two);

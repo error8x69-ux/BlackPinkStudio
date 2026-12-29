@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using System.Diagnostics;
 using System.Linq;
@@ -102,6 +102,11 @@ class PinkWindowChrome {
   static void Disable(string why){File.WriteAllText(FileOf("disabled"),why);Reset();Log(why);}
  static Process Launch(string args){return Process.Start(new ProcessStartInfo(Application.ExecutablePath,args+(test?" test":"")){UseShellExecute=false,CreateNoWindow=true});}
  [STAThread]static void Main(string[] args){
+  if(args.Length==2&&args[0]=="autohide"){
+   for(int attempts=0;attempts<90&&!BpsNative.HasTaskbar();attempts++)System.Threading.Thread.Sleep(500);
+   if(BpsNative.HasTaskbar())BpsNative.SetAutoHide(args[1]=="on");
+   return;
+  }
   test=args.Contains("test");
   SetProcessDpiAwarenessContext(new IntPtr(-4));
   if(args.Contains("stop")){Disable("manual stop");return;}

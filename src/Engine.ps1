@@ -69,14 +69,15 @@ function Installed-Product([string]$pattern){foreach($path in @('HKLM:\SOFTWARE\
 function Find-Jd {
  if($Sandbox){$p=Join-Path $SandboxRoot 'JDownloader';if(Test-Path -LiteralPath (Join-Path $p 'Core.jar')){return $p};return $null}
  if($Request -and $Request.PSObject.Properties['jdownloaderPath'] -and $Request.jdownloaderPath){$p=[IO.Path]::GetFullPath([string]$Request.jdownloaderPath);if(Test-Path -LiteralPath (Join-Path $p 'Core.jar')){return $p};return $null}
- foreach($p in @((Join-Path $env:LOCALAPPDATA 'JDownloader 2'),(Join-Path $env:ProgramFiles 'JDownloader 2'),(Join-Path ${env:ProgramFiles(x86)} 'JDownloader 2'))){if(Test-Path -LiteralPath (Join-Path $p 'Core.jar')){return $p}}
+ foreach($p in @((Join-Path $env:LOCALAPPDATA 'JDownloader 2'),(Join-Path $env:LOCALAPPDATA 'JDownloader 2.0'),(Join-Path $env:ProgramFiles 'JDownloader 2'),(Join-Path ${env:ProgramFiles(x86)} 'JDownloader 2'))){if(Test-Path -LiteralPath (Join-Path $p 'Core.jar')){return $p}}
  $product=Installed-Product '^JDownloader';if($product -and $product.PSObject.Properties['InstallLocation'] -and $product.InstallLocation -and (Test-Path -LiteralPath (Join-Path $product.InstallLocation 'Core.jar'))){return $product.InstallLocation};return $null
 }
 function Zip-Hash($zip,[string]$name){$e=$zip.GetEntry($name);if(!$e){return $null};$m=[IO.MemoryStream]::new();$s=$e.Open();try{$s.CopyTo($m);return Hash-Bytes $m.ToArray()}finally{$s.Dispose();$m.Dispose()}}
+function Jd-ThemeJar([string]$folder){return (Join-Path $folder 'libs/laf/syntheticaBlackEye.jar')}
 function Check-JdPatches([string]$folder){
  try{
  $patches=Get-Content -Raw -LiteralPath (Asset 'assets/jd/patches.json')|ConvertFrom-Json
- foreach($group in $patches|Group-Object jar){$file=Safe-Child $folder $group.Name;if(!(Test-Path -LiteralPath $file)){return ('Fehlende Datei: '+$group.Name)};$zip=[IO.Compression.ZipFile]::OpenRead($file);try{if(@($zip.Entries|Where-Object FullName -Match '^META-INF/[^/]+\.(SF|RSA|DSA|EC)$').Count){return ('Signierte JAR wird nicht verändert: '+$group.Name)};foreach($p in $group.Group){$hash=Zip-Hash $zip $p.entry;if($hash -ne $p.after -and $hash -ne $p.before){return ('Andere JDownloader-Version: '+$p.entry)}}}finally{$zip.Dispose()}}
+ foreach($group in $patches|Group-Object jar){$file=Safe-Child $folder $group.Name;if(!(Test-Path -LiteralPath $file)){if($file -eq (Jd-ThemeJar $folder)){continue};return ('Fehlende Datei: '+$group.Name)};$zip=[IO.Compression.ZipFile]::OpenRead($file);try{if(@($zip.Entries|Where-Object FullName -Match '^META-INF/[^/]+\.(SF|RSA|DSA|EC)$').Count){return ('Signierte JAR wird nicht verändert: '+$group.Name)};foreach($p in $group.Group){$hash=Zip-Hash $zip $p.entry;if($hash -ne $p.after -and $hash -ne $p.before){return ('Andere JDownloader-Version: '+$p.entry)}}}finally{$zip.Dispose()}}
  return ''
  }catch{return ('JDownloader-Dateien konnten nicht geprüft werden: '+$_.Exception.Message)}
 }
@@ -89,13 +90,16 @@ function Make-Plan {
  foreach($c in $Profile.components){$ok=$true;$reason='Bereit';$warning=''
   if(!$Sandbox -and ($build -lt 22000 -or $arch -ne 'X64')){$ok=$false;$reason='Benötigt Windows 11 x64.'}
   if($c.id -eq 'explorer-classic' -and ($build -lt 26100 -or $build -gt [int]$Profile.windows.build)){$ok=$false;$reason='Für diese Windows-Version kein geprüfter ExplorerPatcher enthalten.'}
-  if($c.id -eq 'taskmanager' -and !$Sandbox){$v=[Diagnostics.FileVersionInfo]::GetVersionInfo("$env:windir\System32\Taskmgr.exe").FileVersion;if($v -ne $Profile.taskmgrVersion){$ok=$false;$reason='Task-Manager-Version passt nicht zu den gesicherten Hooks.'}}
+  if($c.id -eq 'taskmanager' -and !$Sandbox){$v=[Diagnostics.FileVersionInfo]::GetVersionInfo("$env:windir\System32\Taskmgr.exe").FileVersion;if($v -ne $Profile.taskmgrVersion){$ok=$false;$reason='Task-Manager-Version passt nicht zu den gesicherten Hooks. Windows aktualisieren und erneut prüfen.'}}
   if($c.id -like 'jd-*'){if(!$jd){$ok=$false;$reason='JDownloader nicht gefunden. Ordner auswählen oder JDownloader zuerst installieren.'}elseif($c.id -eq 'jd-progress' -and $jdError){$ok=$false;$reason=$jdError}}
   if($c.id -like 'jd-*' -and $ok -and $jdRunning){$ok=$false;$reason='JDownloader normal schließen und erneut prüfen.'}
   if($c.id -eq 'mpc-icon' -and !$Sandbox -and !(Find-Mpc)){$ok=$false;$reason='MPC-HC x64 ist auf diesem PC nicht installiert.'}
   if($c.id -eq 'search-exclusions'){
    $reason='Optional. Ordner unter Profile festlegen.'
    if(!$Sandbox){if(!$Request -or !$Request.PSObject.Properties['searchFolder'] -or !$Request.searchFolder -or !(Test-Path -LiteralPath $Request.searchFolder -PathType Container)){$ok=$false;$reason='Unter Profile einen vorhandenen Ordner wählen und erneut prüfen.'}elseif((Get-Service WSearch -ErrorAction SilentlyContinue).Status -ne 'Running'){$ok=$false;$reason='Windows Search muss laufen.'}}
+  }
+  if($c.id -eq 'jd-progress' -and $ok -and !(Test-Path -LiteralPath (Jd-ThemeJar $jd))){
+   $warning='Pinke Prozente und Trenner sind bereit. Für die Balkengrafik das BlackEye-Design in JDownloader installieren, JDownloader schließen und diese Option erneut anwenden.'
   }
   $snapshot=$false;if($c.PSObject.Properties['snapshot']){$snapshot=[bool]$c.snapshot}
   $rows+=@{id=$c.id;name=$c.name;description=$c.description;default=[bool]$c.default;snapshot=$snapshot;available=$ok;status=$reason;warning=$warning}
@@ -142,9 +146,19 @@ function Dependency-Path([string]$name){
  foreach($candidate in $candidates){if(Test-Path -LiteralPath $candidate){if((Hash $candidate) -ne $dep.sha256){throw ('Prüfsumme der Voraussetzung stimmt nicht: '+$name)};return $candidate}}
  [IO.Directory]::CreateDirectory((Split-Path $cache))|Out-Null;$temp=$cache+'.part'
  Log ('Lade Voraussetzung von GitHub: '+$dep.name)
- [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
- Invoke-WebRequest -UseBasicParsing -Uri $dep.source -OutFile $temp
- if((Hash $temp) -ne $dep.sha256){Remove-Item -LiteralPath $temp -Force;throw ('Download-Prüfsumme stimmt nicht: '+$name)}
+ # Use the Windows HTTP client without PowerShell's per-chunk progress rendering.
+ $curl=Join-Path $env:windir 'System32/curl.exe'
+ $previousPreference=$ErrorActionPreference
+ try{
+  $ErrorActionPreference='Continue'
+  $download=@(& $curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 --speed-limit 1024 --speed-time 45 --max-time 300 --output $temp $dep.source 2>&1)
+  $exit=$LASTEXITCODE
+ }finally{$ErrorActionPreference=$previousPreference}
+ if($exit -ne 0){
+  if(Test-Path -LiteralPath $temp){Remove-Item -LiteralPath $temp -Force}
+  throw ('Download von '+$dep.name+' fehlgeschlagen: '+($download -join ' '))
+ }
+  if((Hash $temp) -ne $dep.sha256){Remove-Item -LiteralPath $temp -Force;throw ('Download-Prüfsumme stimmt nicht: '+$name)}
  Move-Item -LiteralPath $temp -Destination $cache -Force;return $cache
 }
 function Run-Installer([string]$name,[string]$arguments){
@@ -153,12 +167,31 @@ function Run-Installer([string]$name,[string]$arguments){
  if($p.ExitCode -notin @(0,1641,3010)){throw ('Installer '+$name+' fehlgeschlagen: '+$p.ExitCode)}
  Record @{kind='dependency';name=$name;note='Voraussetzung bleibt bei Design-Rücknahme installiert.'}
 }
+function Find-WindhawkCompiler([string]$cli){
+ $folder=Split-Path $cli
+ $setting=Select-String -LiteralPath (Join-Path $folder 'windhawk.ini') -Pattern '^\s*CompilerPath\s*=\s*(.+?)\s*$' |
+  Select-Object -First 1
+ if(!$setting){return}
+ $path=[Environment]::ExpandEnvironmentVariables($setting.Matches[0].Groups[1].Value.Trim())
+ if(![IO.Path]::IsPathRooted($path)){$path=Join-Path $folder $path}
+ $compiler=Join-Path $path 'bin/clang++.exe'
+ if(Test-Path -LiteralPath $compiler -PathType Leaf){return $compiler}
+}
 function Ensure-Windhawk {
- if($Sandbox){return}
+ if($Sandbox -or $Cli){return}
  $script:Cli=Find-Cli
- if(!$Cli){Run-Installer 'windhawk_setup_offline.exe' '/S';$script:Cli=Find-Cli}
+ if(!$Cli){Run-Installer 'windhawk_setup_offline.exe' '/S /STANDARD /DEVTOOLS';$script:Cli=Find-Cli}
  if(!$Cli){throw 'Windhawk 2 mit CLI wurde nicht gefunden.'}
- $v=[Diagnostics.FileVersionInfo]::GetVersionInfo($Cli).FileMajorPart;if($v -lt 2){throw 'Bitte Windhawk 2 oder neuer installieren.'}
+ $v=[Diagnostics.FileVersionInfo]::GetVersionInfo($Cli).FileMajorPart
+ if($v -lt 2){throw 'Bitte Windhawk 2 oder neuer installieren.'}
+ if(!(Find-WindhawkCompiler $Cli)){
+  $version=& $Cli --version
+  $pinned=($Profile.dependencies|Where-Object name -eq 'Windhawk').version
+  if(($version -join ' ') -match ('\b'+[regex]::Escape($pinned)+'$') -and (Split-Path $Cli) -eq (Join-Path $env:ProgramFiles 'Windhawk')){
+   Run-Installer 'windhawk_setup_offline.exe' '/S /STANDARD /AUTO_REINSTALL /DEVTOOLS'
+  }
+  if(!(Find-WindhawkCompiler $Cli)){throw 'Die Windhawk-Entwicklertools fehlen. Installiere sie für deine Windhawk-Version und versuche es erneut.'}
+ }
 }
 function Save-Mod([string]$id,$existing){
  if(!$existing){Record @{kind='newMod';id=$id};return}
@@ -304,9 +337,16 @@ function Apply-ExplorerClassic {
 }
 function Apply-TaskbarPosition {
  Install-ComponentMods 'taskbar-position'
- if($Sandbox){Write-Text (Join-Path $Data 'autohide.txt') '1';return}
  $auto=$true;if($Request.PSObject.Properties['autoHide']){$auto=[bool]$Request.autoHide}
- Record @{kind='autohide';value=[BpsNative]::GetAutoHide()};[BpsNative]::SetAutoHide($auto)
+ $helper=Join-Path $Data 'Taskbar/PinkWindowChrome.exe'
+ $source=Asset 'assets/helpers/PinkWindowChrome.exe'
+ if(!$Sandbox){Record @{kind='autohide';value=[BpsNative]::GetAutoHide()}}
+ if(!(Test-Path -LiteralPath $helper) -or (Hash $helper) -ne (Hash $source)){Put-File $source $helper}
+ Record @{kind='autoHideHelper';path=$helper}
+ $arg='off';if($auto){$arg='on'}
+ Set-Registry @{path='Software\Microsoft\Windows\CurrentVersion\Run';name='BlackPinkStudioAutoHide';kind='String';value=('"'+$helper+'" autohide '+$arg)}
+ if($Sandbox){Write-Text (Join-Path $Data 'autohide.txt') ([int]$auto).ToString();return}
+ [BpsNative]::SetAutoHide($auto)
 }
 function Apply-JdStyle([string]$jd){
  if(!$Sandbox -and @(Get-Process JDownloader2,javaw -ErrorAction SilentlyContinue|Where-Object {$_.Path -like ($jd+'\*')}).Count){throw 'JDownloader zuerst normal schließen; Downloads werden nicht beendet.'}
@@ -343,6 +383,10 @@ function Apply-JdProgress([string]$jd){
  $generated=@('assets/jd/patch-0.bin','assets/jd/patch-1.bin','assets/jd/patch-2.bin')
  foreach($group in $patches|Group-Object jar){
   $file=Safe-Child $jd $group.Name
+  if($file -eq (Jd-ThemeJar $jd) -and !(Test-Path -LiteralPath $file)){
+   Log 'JDownloader: Prozentzahlen und Trenner werden eingerichtet. Für die Balkengrafik das BlackEye-Design in JDownloader installieren, JDownloader schließen und diese Option erneut anwenden.'
+   continue
+  }
   $inputZip=[IO.Compression.ZipFile]::OpenRead($file)
   try {
    $pending=@($group.Group|Where-Object {(Zip-Hash $inputZip $_.entry) -ne $_.after})
@@ -491,6 +535,12 @@ function Rollback-Journal($j){
    }
    'registry'{$key=[Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($a.path);try{if($a.existed){$v=$a.value;if($a.valueKind -eq 'Binary'){$v=[Convert]::FromBase64String($v)}elseif($a.valueKind -eq 'DWord'){$v=[BpsNative]::Dword([long]$v)};$key.SetValue($a.name,$v,[Microsoft.Win32.RegistryValueKind]::$($a.valueKind))}else{$key.DeleteValue($a.name,$false)}}finally{$key.Close()}}
    'autohide'{[BpsNative]::SetAutoHide([bool]$a.value)}
+   'autoHideHelper'{
+    if(!$Sandbox){
+     $helpers=@(Get-Process PinkWindowChrome -ErrorAction SilentlyContinue|Where-Object Path -eq $a.path)
+     if($helpers.Count){$helpers|Stop-Process -ErrorAction SilentlyContinue;$helpers|Wait-Process -Timeout 8 -ErrorAction Stop}
+    }
+   }
    'windowChromeHelper'{
     if(!$Sandbox){
      $helpers=@(Get-Process PinkWindowChrome -ErrorAction SilentlyContinue|Where-Object Path -eq $a.path)

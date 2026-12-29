@@ -27,6 +27,23 @@ Case 'Profile excludes failed DWM/theme experiments' {
  Assert (($p.mods|Where-Object originalId -eq 'local@task-manager-complete-pink').version -eq '1.9') 'Bad Task Manager version'
  foreach($f in Get-ChildItem (Join-Path $payload 'assets/mods') -File){$text=Get-Content -Raw -Encoding UTF8 $f.FullName;Assert (!$text.Contains('C:\Users\error')) ('User path leaked: '+$f.Name)}
 }
+Case 'Windhawk compiler layout check' {
+ $tokens=$null;$errors=$null
+ $ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $root 'src/Engine.ps1'),[ref]$tokens,[ref]$errors)
+ $fn=$ast.Find({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Find-WindhawkCompiler'},$true)
+ Invoke-Expression $fn.Extent.Text
+ $folder=Join-Path $testRoot 'Windhawk with spaces'
+ [IO.Directory]::CreateDirectory((Join-Path $folder 'Compiler/bin'))|Out-Null
+ $cli=Join-Path $folder 'windhawk-cli.exe'
+ $ini=Join-Path $folder 'windhawk.ini'
+ $compiler=Join-Path $folder 'Compiler/bin/clang++.exe'
+ Set-Content $ini @('[Storage]','CompilerPath=')
+ Assert (!(Find-WindhawkCompiler $cli)) 'Headless Windhawk was mistaken for a compiler install'
+ Set-Content $ini @('[Storage]','CompilerPath=Compiler')
+ Assert (!(Find-WindhawkCompiler $cli)) 'Missing compiler executable was accepted'
+ [IO.File]::WriteAllText($compiler,'fixture')
+ Assert ((Find-WindhawkCompiler $cli) -eq $compiler) 'Installed compiler was not found'
+}
 Case 'Read-only compatibility plan' {
  $sandbox=Join-Path $testRoot 'plan';$r=Engine 'Plan' $sandbox @() @{}
  Assert ($r.exit -eq 0 -and $r.status.state -eq 'plan') ($r.output -join "`n")
@@ -45,6 +62,18 @@ Case 'Reference profile restores Explorer navigation icons and a black desktop i
  $undo=Engine 'Rollback' $sandbox @() @{backupPath=$r.status.backup}
  Assert ($undo.exit -eq 0) ($undo.output -join [Environment]::NewLine)
  Assert (@(Get-ChildItem (Join-Path $data 'registry') -File).Count -eq 0) 'Registry fixtures were not restored'
+}
+Case 'Taskbar Auto-Hide is registered for login and rolls back' {
+ $sandbox=Join-Path $testRoot 'persistent-autohide';$data=Join-Path $sandbox 'installed'
+ $r=Engine 'Apply' $sandbox @('taskbar-position') @{autoHide=$false}
+ Assert ($r.exit -eq 0) ($r.output -join [Environment]::NewLine)
+ $helper=Join-Path $data 'Taskbar/PinkWindowChrome.exe'
+ Assert (Test-Path $helper) 'Auto-Hide helper not installed'
+ $entry=Get-ChildItem (Join-Path $data 'registry') -Filter '*BlackPinkStudioAutoHide.json'|Select-Object -First 1
+ Assert ($null -ne $entry) 'Missing login command'
+ Assert ((Get-Content -Raw $entry.FullName|ConvertFrom-Json).value -eq ('"'+$helper+'" autohide off')) 'Auto-Hide preference not written'
+ $undo=Engine 'Rollback' $sandbox @() @{backupPath=$r.status.backup}
+ Assert ($undo.exit -eq 0 -and !(Test-Path $helper) -and !(Test-Path $entry.FullName)) 'Auto-Hide login files were not restored'
 }
 Case 'Selected components only and exact rollback' {
  $sandbox=Join-Path $testRoot 'roundtrip';$data=Join-Path $sandbox 'installed';[IO.Directory]::CreateDirectory((Join-Path $data 'Shortcuts'))|Out-Null
@@ -78,6 +107,22 @@ Case 'Reject unknown components before mutations' {
  Assert (!(Test-Path (Join-Path $sandbox 'installed'))) 'Invalid request wrote installation files'
 }
 if($JDownloaderFixtures){
+Case 'JDownloader percentages are available before BlackEye is installed' {
+ $sandbox=Join-Path $testRoot 'jd-without-theme'
+ $jd=Join-Path $sandbox 'JDownloader'
+ [IO.Directory]::CreateDirectory($jd)|Out-Null
+ $core=Join-Path $jd 'Core.jar'
+ Copy-Item (Join-Path $JDownloaderFixtures 'Core.jar') $core
+ $before=Hash $core
+ $plan=Engine 'Plan' $sandbox @() @{}
+ $row=$plan.status.plan.rows|Where-Object id -eq 'jd-progress'
+ Assert ($row.available -and $row.warning) 'The available part of the JDownloader patch was not offered'
+ $apply=Engine 'Apply' $sandbox @('jd-progress') @{}
+ Assert ($apply.exit -eq 0) ($apply.output -join [Environment]::NewLine)
+ Assert ((Hash $core) -ne $before) 'JDownloader percentage classes were not changed'
+ $undo=Engine 'Rollback' $sandbox @() @{backupPath=$apply.status.backup}
+ Assert ($undo.exit -eq 0 -and (Hash $core) -eq $before) 'Rollback did not restore the original JAR'
+}
 Case 'JDownloader ZIP-entry patch roundtrip' {
  $sandbox=Join-Path $testRoot 'jd';$jd=Join-Path $sandbox 'JDownloader';[IO.Directory]::CreateDirectory((Join-Path $jd 'libs/laf'))|Out-Null
  $backup=$JDownloaderFixtures
