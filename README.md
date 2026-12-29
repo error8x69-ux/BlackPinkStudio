@@ -1,28 +1,44 @@
-﻿# BlackPink Studio
+<h1 align="center">BlackPink Studio</h1>
 
-Portables Tool für Windows 11 x64. Es richtet Windows und unterstützte Programme in Schwarz und **RGB 255, 0, 70** ein. Jede Karte lässt sich einzeln wählen und über die Sicherungen zurücknehmen.
+<p align="center"><strong>Windows in Schwarz und Pink.</strong></p>
 
-[Website und Download](https://error8x69-ux.github.io/BlackPinkStudio/)
+<p align="center">Portables Tool für Windows 11 x64. Gestalte Taskleiste, Fenster und unterstützte Apps in Schwarz und <strong>#FF0046</strong>. Wähle einzelne Anpassungen oder wende das BlackPink-Komplettprofil an.</p>
+
+<p align="center">
+  <a href="https://github.com/error8x69-ux/BlackPinkStudio/releases/latest/download/BlackPinkStudio.exe"><strong>Studio herunterladen</strong></a>
+  · <a href="https://github.com/error8x69-ux/BlackPinkStudio/releases/latest/download/BlackPinkStudio-Portable.zip">Portables ZIP mit Profil</a>
+  · <a href="https://github.com/error8x69-ux/BlackPinkStudio/releases/latest">Release-Details</a>
+  · <a href="https://error8x69-ux.github.io/BlackPinkStudio/">Website</a>
+</p>
+
+<p align="center">
+  <img src="https://error8x69-ux.github.io/BlackPinkStudio/assets/studio.png" width="840" alt="BlackPink Studio mit pinker Navigation und der Übersicht des Komplettprofils">
+</p>
+
+## Was du gestalten kannst
+
+| Bereich | Anpassungen |
+| --- | --- |
+| **Windows** | Schwarze Titelleisten, pinke Fensterränder und Akzente in Start, Explorer, Einstellungen, Task-Manager und Kontextmenüs. |
+| **Taskleiste** | Rechte Taskleiste mit Auto-Hide und pinken Symbolen. Dazu kommen Infobereich, Benachrichtigungen, moderne Einblendungen und der klassische Lautstärkemixer. |
+| **Apps** | JDownloader mit automatischer BlackEye-Installation, pinken Balken und Prozentzahlen, sichtbarer Auswahl, pinken Plus-/Minus-Symbolen und dezenten Spaltentrennern. Dazu gibt es App-Symbole, etwa für MPC-HC. |
+| **Weitere Optionen** | Neu gezeichnete Symbole, eigenes Hintergrundbild, dunkle Windows-Farben, klassische Explorer-Optionen, Mauszeiger, Lautstärkesteuerung per Mausrad und optionaler Suchausschluss. |
 
 ## Nach einer Windows-Neuinstallation
 
-1. **BlackPinkStudio.exe** aus den [Releases](https://github.com/error8x69-ux/BlackPinkStudio/releases) herunterladen und starten.
-2. **BlackPink-Komplettprofil** wählen. Es enthält die verfügbaren Anpassungen des gespeicherten Setups einschließlich rechter Taskleiste, Auto-Hide, pinker Fensterränder und schwarzer Titelleisten.
-3. Auswahl prüfen und **Anwenden** klicken. Fehlende Voraussetzungen lädt Studio bei Bedarf aus den offiziellen Releases und prüft ihre hinterlegten Hashes. Neu anmelden, damit der Fensterrand-Helfer startet.
+1. **Studio öffnen.** Starte die portable EXE unter Windows 11 x64.
+2. **Auswahl prüfen.** Wähle das BlackPink-Komplettprofil oder aktiviere einzelne Optionen. Studio zeigt an, welche Anpassungen verfügbar sind.
+3. **Anwenden.** Studio legt eine Sicherung an. Über **Sicherungen** kannst du Änderungen zurücknehmen. Melde dich anschließend neu an, damit der Fensterrand-Helfer startet.
 
-App-Anpassungen setzen die jeweilige App voraus. JDownloader für die Anpassung normal schließen. Den persönlichen Ordner für den Windows-Suchausschluss unter **Profile** auswählen. Konten, Taskleisten-Anheftungen und Monitoreinstellungen sind rechnergebunden. Programme lassen sich über die von Studio angelegten Verknüpfungen selbst anheften.
+## Hinweise zur Einrichtung
 
-## Was das Paket einrichtet
+- Studio bezieht fehlende Voraussetzungen aus den offiziellen Releases und prüft die hinterlegten Hashes. Die [Prüfsummen für Studio](https://github.com/error8x69-ux/BlackPinkStudio/releases/latest/download/SHA256.txt) stehen im aktuellen Release.
+- Schließe JDownloader vor dem Anwenden. Falls BlackEye fehlt, nutzt Studio den JDownloader-Updater. Dafür braucht der erste Lauf Internetzugang. Die Fortschrittsoption funktioniert auch einzeln und benötigt Java 11 oder neuer. Studio generiert die Änderungen lokal aus kompatiblen, unsignierten JARs.
+- Die Fensterränder erscheinen an normalen aktiven und inaktiven Fenstern. Beim Neustart der Windows-Oberfläche setzt der Helfer die Farben zurück. Apps mit eigener Titelleiste zeichnen diese weiterhin selbst.
+- Das Windows-Design verwendet den installierten Aero-Stil als Basis. Die Optik weicht an einigen Stellen vom privaten Referenz-Theme und Iconpack ab.
+- Wähle den Ordner für den Suchausschluss unter **Profile**. Konten, Taskleisten-Anheftungen und Monitoreinstellungen sind rechnergebunden. Zum Anheften kannst du die von Studio angelegten Verknüpfungen verwenden.
 
-- Pinke Fensterränder und schwarze Standard-Titelleisten für aktive und inaktive Fenster. Maximierte und bildschirmfüllende Fenster erhalten keinen pinken Rand. Der Helfer setzt die Farben zurück, wenn er einen Neustart der Windows-Oberfläche erkennt.
-- Explorer, Einstellungen, Start, Task-Manager, Kontextmenüs, Taskleiste, Infobereich, Benachrichtigungen, klassischen Lautstärkemixer und moderne Einblendungen.
-- Neu gezeichnete Symbole, ein eigenes Hintergrundbild, dunkle Windows-Farben und ein Windows-Design auf Basis des installierten Aero-Stils. Die Optik weicht an einigen Stellen vom privaten Referenz-Theme und Iconpack ab.
-- JDownloader mit sichtbarer Auswahl, pinken Plus-/Minus-Symbolen, Fortschrittsbalken, Prozentzahlen und dezenten Spaltentrennern. Studio generiert die geänderten Klassen lokal aus kompatiblen, unsignierten JARs. Die Fortschrittsoption verwendet Java 11 oder neuer.
-- App-Symbole, klassische Explorer-Optionen, Mauszeiger, Lautstärkesteuerung per Mausrad und optionalen Suchausschluss.
-
-Bei Bedarf lädt Studio BlackEye über den JDownloader-Updater nach. Dafür braucht der erste Lauf Internetzugang. Die Fortschrittsoption aktiviert BlackEye auch einzeln. Beim nächsten Start von JDownloader sind die Balken und Prozentzahlen pink.
-
-Windows- und App-Updates können die Kompatibilität verändern. Studio zeigt verfügbare Karten in der Prüfung an. Ein Wechsel zu einer neueren JDownloader-Version kann aktualisierte Patch-Eingaben erfordern. Apps mit eigener Titelleiste zeichnen diese weiterhin selbst.
+Windows- und App-Updates können die Kompatibilität verändern. Eine neuere JDownloader-Version kann aktualisierte Patch-Eingaben erfordern.
 
 ## Build und Tests
 
