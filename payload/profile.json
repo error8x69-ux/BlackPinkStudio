@@ -138,14 +138,14 @@
                            "id":  "jd-style",
                            "name":  "JDownloader schwarz-pink",
                            "default":  true,
-                           "description":  "Schwarze Oberfläche, sichtbare Auswahl und pinke Plus-/Minus-Symbole.",
+                           "description":  "Installiert bei Bedarf BlackEye. Schwarze Oberfläche, sichtbare Auswahl und pinke Plus-/Minus-Symbole.",
                            "snapshot":  true
                        },
                        {
                            "id":  "jd-progress",
                            "name":  "JDownloader Fortschritt + Trenner",
                            "default":  true,
-                           "description":  "Sichtbare Balken, durchgehend pinke Prozentzahlen und dezente Spaltentrenner. Prüft die betroffenen Klassen vor dem Patchen.",
+                           "description":  "Aktiviert BlackEye mit pinken Balken und Prozentzahlen sowie dezenten Spaltentrennern. Installiert BlackEye bei Bedarf.",
                            "snapshot":  true
                        },
                        {
@@ -230,7 +230,7 @@
                              "file":  "installers/ep_setup.exe"
                          }
                      ],
-    "version":  "1.2.1",
+    "version":  "1.2.2",
     "themeVariants":  [
                           "Black Pink1",
                           "Black Pink2",

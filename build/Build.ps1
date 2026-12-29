@@ -16,6 +16,12 @@ if(!(Test-Path -LiteralPath $asm)){
  }finally{if(Test-Path -LiteralPath $temp){Remove-Item -LiteralPath $temp}}
 }
 if((Get-FileHash -LiteralPath $asm).Hash -ne $asmHash){throw 'ASM package hash mismatch.'}
+$javac=if($env:JAVA_HOME -and (Test-Path -LiteralPath (Join-Path $env:JAVA_HOME 'bin/javac.exe'))){Join-Path $env:JAVA_HOME 'bin/javac.exe'}else{(Get-Command javac.exe -ErrorAction Stop).Source}
+$jdAssets=Join-Path $payload 'assets/jd'
+$patchTools=Join-Path $jdAssets 'patch-tools'
+[IO.Directory]::CreateDirectory($patchTools)|Out-Null
+& $javac --release 11 -cp $asm -d $patchTools (Join-Path $jdAssets 'PatchProgress.java') (Join-Path $jdAssets 'PatchDividers.java')
+if($LASTEXITCODE){throw 'JDownloader patch tool compilation failed.'}
 $helperFolder=Join-Path $payload 'assets/helpers'
 [IO.Directory]::CreateDirectory($helperFolder)|Out-Null
 $oldHelper=Join-Path $helperFolder 'BlackPinkCaptionColors.exe'

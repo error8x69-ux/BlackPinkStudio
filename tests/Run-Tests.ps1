@@ -107,7 +107,8 @@ Case 'Reject unknown components before mutations' {
  Assert (!(Test-Path (Join-Path $sandbox 'installed'))) 'Invalid request wrote installation files'
 }
 if($JDownloaderFixtures){
-Case 'JDownloader percentages are available before BlackEye is installed' {
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+Case 'JDownloader progress fails cleanly if BlackEye cannot be installed' {
  $sandbox=Join-Path $testRoot 'jd-without-theme'
  $jd=Join-Path $sandbox 'JDownloader'
  [IO.Directory]::CreateDirectory($jd)|Out-Null
@@ -116,12 +117,10 @@ Case 'JDownloader percentages are available before BlackEye is installed' {
  $before=Hash $core
  $plan=Engine 'Plan' $sandbox @() @{}
  $row=$plan.status.plan.rows|Where-Object id -eq 'jd-progress'
- Assert ($row.available -and $row.warning) 'The available part of the JDownloader patch was not offered'
+ Assert $row.available 'The matching Core.jar should pass the initial compatibility check'
  $apply=Engine 'Apply' $sandbox @('jd-progress') @{}
- Assert ($apply.exit -eq 0) ($apply.output -join [Environment]::NewLine)
- Assert ((Hash $core) -ne $before) 'JDownloader percentage classes were not changed'
- $undo=Engine 'Rollback' $sandbox @() @{backupPath=$apply.status.backup}
- Assert ($undo.exit -eq 0 -and (Hash $core) -eq $before) 'Rollback did not restore the original JAR'
+ Assert ($apply.exit -ne 0 -and $apply.status.message -match 'BlackEye') 'Missing BlackEye was reported as success'
+ Assert ((Hash $core) -eq $before) 'JDownloader Core.jar changed without BlackEye'
 }
 Case 'JDownloader ZIP-entry patch roundtrip' {
  $sandbox=Join-Path $testRoot 'jd';$jd=Join-Path $sandbox 'JDownloader';[IO.Directory]::CreateDirectory((Join-Path $jd 'libs/laf'))|Out-Null
@@ -129,10 +128,12 @@ Case 'JDownloader ZIP-entry patch roundtrip' {
  Copy-Item (Join-Path $backup 'Core.jar') (Join-Path $jd 'Core.jar');Copy-Item (Join-Path $backup 'syntheticaBlackEye.jar') (Join-Path $jd 'libs/laf/syntheticaBlackEye.jar')
  $before=Hash (Join-Path $jd 'Core.jar');$r=Engine 'Apply' $sandbox @('jd-progress') @{}
  Assert ($r.exit -eq 0) ($r.output -join "`n")
- Add-Type -AssemblyName System.IO.Compression.FileSystem
+ $gui=Join-Path $jd 'cfg/org.jdownloader.settings.GraphicalUserInterfaceSettings.json'
+ Assert ((Get-Content -Raw -Encoding UTF8 $gui|ConvertFrom-Json).lookandfeeltheme -eq 'BLACK_EYE') 'Progress-only apply did not select BlackEye'
  $patches=Get-Content -Raw -Encoding UTF8 (Join-Path $payload 'assets/jd/patches.json')|ConvertFrom-Json
  foreach($g in $patches|Group-Object jar){$z=[IO.Compression.ZipFile]::OpenRead((Join-Path $jd $g.Name));try{foreach($p in $g.Group){$entry=$z.GetEntry($p.entry);Assert ($null -ne $entry) ('Missing '+$p.entry);$s=$entry.Open();$sha=[Security.Cryptography.SHA256]::Create();try{$hash=([BitConverter]::ToString($sha.ComputeHash($s))).Replace('-','').ToLowerInvariant();Assert ($hash -eq $p.after) ('Wrong patch '+$p.entry)}finally{$sha.Dispose();$s.Dispose()}}}finally{$z.Dispose()}}
  $r2=Engine 'Rollback' $sandbox @() @{backupPath=$r.status.backup};Assert ($r2.exit -eq 0) ($r2.output -join "`n");Assert ((Hash (Join-Path $jd 'Core.jar')) -eq $before) 'JAR not restored exactly'
+ Assert (!(Test-Path -LiteralPath $gui)) 'Rollback did not remove the generated theme preference'
 }
 Case 'Reject an incompatible JDownloader class' {
  $sandbox=Join-Path $testRoot 'jd-invalid';$jd=Join-Path $sandbox 'JDownloader';[IO.Directory]::CreateDirectory((Join-Path $jd 'libs/laf'))|Out-Null

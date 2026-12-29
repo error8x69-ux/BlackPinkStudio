@@ -15,16 +15,16 @@ App-Anpassungen setzen die jeweilige App voraus. JDownloader für die Anpassung 
 - Pinke Fensterränder und schwarze Standard-Titelleisten für aktive und inaktive Fenster. Maximierte und bildschirmfüllende Fenster erhalten keinen pinken Rand. Der Helfer setzt die Farben zurück, wenn er einen Neustart der Windows-Oberfläche erkennt.
 - Explorer, Einstellungen, Start, Task-Manager, Kontextmenüs, Taskleiste, Infobereich, Benachrichtigungen, klassischen Lautstärkemixer und moderne Einblendungen.
 - Neu gezeichnete Symbole, ein eigenes Hintergrundbild, dunkle Windows-Farben und ein Windows-Design auf Basis des installierten Aero-Stils. Die Optik weicht an einigen Stellen vom privaten Referenz-Theme und Iconpack ab.
-- JDownloader mit sichtbarer Auswahl, pinken Plus-/Minus-Symbolen, Fortschrittsbalken, Prozentzahlen und dezenten Spaltentrennern. Studio generiert die geänderten Klassen lokal aus kompatiblen, unsignierten JARs. Die Fortschrittsoption verwendet Java mit Compiler-Modul.
+- JDownloader mit sichtbarer Auswahl, pinken Plus-/Minus-Symbolen, Fortschrittsbalken, Prozentzahlen und dezenten Spaltentrennern. Studio generiert die geänderten Klassen lokal aus kompatiblen, unsignierten JARs. Die Fortschrittsoption verwendet Java 11 oder neuer.
 - App-Symbole, klassische Explorer-Optionen, Mauszeiger, Lautstärkesteuerung per Mausrad und optionalen Suchausschluss.
 
-Auf frischen JDownloader-Installationen richtet Studio die pinken Prozentzahlen und Trenner sofort ein. Für die Balkengrafik JDownloader einmal starten und dessen Angebot zum Installieren des BlackEye-Designs annehmen. JDownloader anschließend schließen und die Fortschrittsoption erneut anwenden.
+Bei Bedarf lädt Studio BlackEye über den JDownloader-Updater nach. Dafür braucht der erste Lauf Internetzugang. Die Fortschrittsoption aktiviert BlackEye auch einzeln. Beim nächsten Start von JDownloader sind die Balken und Prozentzahlen pink.
 
 Windows- und App-Updates können die Kompatibilität verändern. Studio zeigt verfügbare Karten in der Prüfung an. Ein Wechsel zu einer neueren JDownloader-Version kann aktualisierte Patch-Eingaben erfordern. Apps mit eigener Titelleiste zeichnen diese weiterhin selbst.
 
 ## Build und Tests
 
-In Windows PowerShell aus dem Repository ausführen:
+Der Build benötigt ein JDK ab Version 11. In Windows PowerShell aus dem Repository ausführen:
 
 ~~~powershell
 .\build\Build.ps1

@@ -36,6 +36,7 @@
     "before": "83e9ce0a76916b9d57b54d4ce775b66c4a39d84193722addb749b5997c6f07f3",
     "file": "assets/jd/patch-4.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarX_disabled.png",
+    "vendorBefore": "6717b5fb518aec5d734db4efc39e09bcfeb35076b8ab7d6fe8810e39ceae7725",
     "after": "78338ba20f1e8768a4e04a3bda1dc28bde1979eb29606baede1e8fa6c7840077",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -44,6 +45,7 @@
     "before": "83e9ce0a76916b9d57b54d4ce775b66c4a39d84193722addb749b5997c6f07f3",
     "file": "assets/jd/patch-5.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarX.png",
+    "vendorBefore": "ad052415087f04f3e676b2cf3c10261d21adcb7386f26eb7a0a9e7f019dd4bc9",
     "after": "78338ba20f1e8768a4e04a3bda1dc28bde1979eb29606baede1e8fa6c7840077",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -52,6 +54,7 @@
     "before": "83e9ce0a76916b9d57b54d4ce775b66c4a39d84193722addb749b5997c6f07f3",
     "file": "assets/jd/patch-6.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarX2.png",
+    "vendorBefore": "49c5080fb3b868e7bda4c86aec595c937500393b68eee6d2c72feb2c4aec441b",
     "after": "78338ba20f1e8768a4e04a3bda1dc28bde1979eb29606baede1e8fa6c7840077",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -60,6 +63,7 @@
     "before": "83e9ce0a76916b9d57b54d4ce775b66c4a39d84193722addb749b5997c6f07f3",
     "file": "assets/jd/patch-7.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarX3.png",
+    "vendorBefore": "764f5da0b50115b4675fcc8f8bd4c0c0b595a98a5763353ed52b357a5c68e552",
     "after": "78338ba20f1e8768a4e04a3bda1dc28bde1979eb29606baede1e8fa6c7840077",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -68,6 +72,7 @@
     "before": "83e9ce0a76916b9d57b54d4ce775b66c4a39d84193722addb749b5997c6f07f3",
     "file": "assets/jd/patch-8.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarX4.png",
+    "vendorBefore": "f7a820182cc52ecf00c3d2d26d43be71b9b0c94959668a116cfc95438f9442b8",
     "after": "78338ba20f1e8768a4e04a3bda1dc28bde1979eb29606baede1e8fa6c7840077",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -76,6 +81,7 @@
     "before": "83e9ce0a76916b9d57b54d4ce775b66c4a39d84193722addb749b5997c6f07f3",
     "file": "assets/jd/patch-9.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarX5.png",
+    "vendorBefore": "10eb1c69e93753674e0620675fd0c3c8400cb7fcb0978c2559dde42acd536e80",
     "after": "78338ba20f1e8768a4e04a3bda1dc28bde1979eb29606baede1e8fa6c7840077",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -84,6 +90,7 @@
     "before": "83e9ce0a76916b9d57b54d4ce775b66c4a39d84193722addb749b5997c6f07f3",
     "file": "assets/jd/patch-10.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarX6.png",
+    "vendorBefore": "554331bab43e7eef4fcb9dd6c86124c8851535ba39da6e425fa90cfd4f027078",
     "after": "78338ba20f1e8768a4e04a3bda1dc28bde1979eb29606baede1e8fa6c7840077",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -92,6 +99,7 @@
     "before": "83e9ce0a76916b9d57b54d4ce775b66c4a39d84193722addb749b5997c6f07f3",
     "file": "assets/jd/patch-11.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarX7.png",
+    "vendorBefore": "3b06af249f672a6a10ec09bbc18df2d80e93f6aca0c5e02fbc2cb2c966f18b13",
     "after": "78338ba20f1e8768a4e04a3bda1dc28bde1979eb29606baede1e8fa6c7840077",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -100,6 +108,7 @@
     "before": "83e9ce0a76916b9d57b54d4ce775b66c4a39d84193722addb749b5997c6f07f3",
     "file": "assets/jd/patch-12.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarX8.png",
+    "vendorBefore": "737dc60599a911a187fd666adffcdcbf88f8318c2f7bc5e633854b81a5e8d596",
     "after": "78338ba20f1e8768a4e04a3bda1dc28bde1979eb29606baede1e8fa6c7840077",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -108,6 +117,7 @@
     "before": "50274b100806e0d79aff77e32ad33844abe2f797ae41f546d60b0f10818fb973",
     "file": "assets/jd/patch-13.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarXBackground.png",
+    "vendorBefore": "bed77c15234e434c333d055105e511f60c5c733d8ff969821cd4ddc7430b0c78",
     "after": "e0921baf08176f1c6f39dcb81c4a67487695ec3e1b325f7f6381e4b0c3feabf3",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -116,6 +126,7 @@
     "before": "a65d73952ff0e7afcac4440bd71ea5384a5da4ad13326420a033d4e59ca6c860",
     "file": "assets/jd/patch-14.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarY_disabled.png",
+    "vendorBefore": "7b08806c6eb140c15d2c86d85bdbf2bd1489c21f7aa6ec2dfd43f1b42a0e7bde",
     "after": "b813e8ca40c5700df827ee44e6f700d05abf37e086485acf9be47a8b0ce29c1c",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -124,6 +135,7 @@
     "before": "a65d73952ff0e7afcac4440bd71ea5384a5da4ad13326420a033d4e59ca6c860",
     "file": "assets/jd/patch-15.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarY.png",
+    "vendorBefore": "4203eaffa7cbc3b9b60289088f4680b3a768b88f522246e3b7cfed6892f74889",
     "after": "b813e8ca40c5700df827ee44e6f700d05abf37e086485acf9be47a8b0ce29c1c",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -132,6 +144,7 @@
     "before": "a65d73952ff0e7afcac4440bd71ea5384a5da4ad13326420a033d4e59ca6c860",
     "file": "assets/jd/patch-16.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarY2.png",
+    "vendorBefore": "827c29008ae716e5545f107be55d66cbce7ee806ca415235221615aaa00a69d3",
     "after": "b813e8ca40c5700df827ee44e6f700d05abf37e086485acf9be47a8b0ce29c1c",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -140,6 +153,7 @@
     "before": "a65d73952ff0e7afcac4440bd71ea5384a5da4ad13326420a033d4e59ca6c860",
     "file": "assets/jd/patch-17.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarY3.png",
+    "vendorBefore": "4d8557caf640aab072ab90480c5942ae68312d61f168ae3002bd2f9ac06803ac",
     "after": "b813e8ca40c5700df827ee44e6f700d05abf37e086485acf9be47a8b0ce29c1c",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -148,6 +162,7 @@
     "before": "a65d73952ff0e7afcac4440bd71ea5384a5da4ad13326420a033d4e59ca6c860",
     "file": "assets/jd/patch-18.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarY4.png",
+    "vendorBefore": "10781617ab0f86d113e8b4a34cc804ad9203be6227b78b596d7e464ccc24bb51",
     "after": "b813e8ca40c5700df827ee44e6f700d05abf37e086485acf9be47a8b0ce29c1c",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -156,6 +171,7 @@
     "before": "a65d73952ff0e7afcac4440bd71ea5384a5da4ad13326420a033d4e59ca6c860",
     "file": "assets/jd/patch-19.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarY5.png",
+    "vendorBefore": "fd694fae486e7e7bf2ca195a75846402f9d7daf92f43a981861efd68e9541808",
     "after": "b813e8ca40c5700df827ee44e6f700d05abf37e086485acf9be47a8b0ce29c1c",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -164,6 +180,7 @@
     "before": "a65d73952ff0e7afcac4440bd71ea5384a5da4ad13326420a033d4e59ca6c860",
     "file": "assets/jd/patch-20.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarY6.png",
+    "vendorBefore": "93358995bc0574e4798b501fc9281f3e0a0b7d1905df5481a7476bd8e33b346a",
     "after": "b813e8ca40c5700df827ee44e6f700d05abf37e086485acf9be47a8b0ce29c1c",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -172,6 +189,7 @@
     "before": "a65d73952ff0e7afcac4440bd71ea5384a5da4ad13326420a033d4e59ca6c860",
     "file": "assets/jd/patch-21.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarY7.png",
+    "vendorBefore": "5a6343f2a8d5b2e11ae29a1f65b7715142ffd1a06c61ccf5d5ac7f51b2c6d6c3",
     "after": "b813e8ca40c5700df827ee44e6f700d05abf37e086485acf9be47a8b0ce29c1c",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -180,6 +198,7 @@
     "before": "a65d73952ff0e7afcac4440bd71ea5384a5da4ad13326420a033d4e59ca6c860",
     "file": "assets/jd/patch-22.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarY8.png",
+    "vendorBefore": "013c1ff9e601c9654f7b3a8e1b3707898a0e63d931d645f126c703758a22feee",
     "after": "b813e8ca40c5700df827ee44e6f700d05abf37e086485acf9be47a8b0ce29c1c",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   },
@@ -188,6 +207,7 @@
     "before": "4b40cf4d0df1d73e689fc29701750399cc263a5cfe4f0f42de02213750bec408",
     "file": "assets/jd/patch-23.bin",
     "entry": "de/javasoft/plaf/synthetica/blackeye/images/progressBarYBackground.png",
+    "vendorBefore": "0b92b76ffd9b10d4058b2b1ad60a9e44be6b362d71885fa13aa009b229399166",
     "after": "43c4fed141a342b30c1df7a580003f72ce012152ad2dbdf655aac26d92ab367e",
     "jar": "libs/laf/syntheticaBlackEye.jar"
   }

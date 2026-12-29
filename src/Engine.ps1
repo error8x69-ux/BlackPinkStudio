@@ -74,10 +74,42 @@ function Find-Jd {
 }
 function Zip-Hash($zip,[string]$name){$e=$zip.GetEntry($name);if(!$e){return $null};$m=[IO.MemoryStream]::new();$s=$e.Open();try{$s.CopyTo($m);return Hash-Bytes $m.ToArray()}finally{$s.Dispose();$m.Dispose()}}
 function Jd-ThemeJar([string]$folder){return (Join-Path $folder 'libs/laf/syntheticaBlackEye.jar')}
+function Jd-ExtensionsFile([string]$folder){return (Join-Path $folder 'update/versioninfo/JD/extensions.installed.json')}
+function Get-JdExtensions([string]$folder){
+ $file=Jd-ExtensionsFile $folder
+ if(Test-Path -LiteralPath $file){
+  foreach($id in (Get-Content -Raw -LiteralPath $file | ConvertFrom-Json)){[string]$id}
+ }
+}
+function Test-JdBlackEyeInstalled([string]$folder){
+ return ((Test-Path -LiteralPath (Jd-ThemeJar $folder) -PathType Leaf) -and (@(Get-JdExtensions $folder) -contains 'synthetica-themes'))
+}
+function Test-JdRunning([string]$folder){
+ if($Sandbox){return $false}
+ return @(Get-CimInstance Win32_Process -Filter "Name='JDownloader2.exe' OR Name='java.exe' OR Name='javaw.exe'" | Where-Object {
+  $_.ExecutablePath -like ($folder+'\*') -or $_.CommandLine -match '(?i)[\\/\s"]JDownloader\.jar(?=["\s]|$)'
+ }).Count -gt 0
+}
+function Check-JdPatchJar([string]$file,$patches){
+ $zip=[IO.Compression.ZipFile]::OpenRead($file)
+ try{
+  if(@($zip.Entries|Where-Object FullName -Match '^META-INF/[^/]+\.(SF|RSA|DSA|EC)$').Count){return ('Signierte JAR wird nicht verändert: '+(Split-Path $file -Leaf))}
+  foreach($patch in $patches){
+   $allowed=@($patch.before,$patch.after)
+   if($patch.PSObject.Properties['vendorBefore']){$allowed+=$patch.vendorBefore}
+   if((Zip-Hash $zip $patch.entry) -notin $allowed){return ('Andere JDownloader-Version: '+$patch.entry)}
+  }
+ }finally{$zip.Dispose()}
+}
 function Check-JdPatches([string]$folder){
  try{
  $patches=Get-Content -Raw -LiteralPath (Asset 'assets/jd/patches.json')|ConvertFrom-Json
- foreach($group in $patches|Group-Object jar){$file=Safe-Child $folder $group.Name;if(!(Test-Path -LiteralPath $file)){if($file -eq (Jd-ThemeJar $folder)){continue};return ('Fehlende Datei: '+$group.Name)};$zip=[IO.Compression.ZipFile]::OpenRead($file);try{if(@($zip.Entries|Where-Object FullName -Match '^META-INF/[^/]+\.(SF|RSA|DSA|EC)$').Count){return ('Signierte JAR wird nicht verändert: '+$group.Name)};foreach($p in $group.Group){$hash=Zip-Hash $zip $p.entry;if($hash -ne $p.after -and $hash -ne $p.before){return ('Andere JDownloader-Version: '+$p.entry)}}}finally{$zip.Dispose()}}
+ foreach($group in $patches|Group-Object jar){
+  $file=Safe-Child $folder $group.Name
+  if(!(Test-Path -LiteralPath $file)){if($file -eq (Jd-ThemeJar $folder)){continue};return ('Fehlende Datei: '+$group.Name)}
+  $problem=Check-JdPatchJar $file $group.Group
+  if($problem){return $problem}
+ }
  return ''
  }catch{return ('JDownloader-Dateien konnten nicht geprüft werden: '+$_.Exception.Message)}
 }
@@ -85,7 +117,7 @@ function Current-Build {if($Sandbox){return [int]$Profile.windows.build};return 
 function Make-Plan {
  $build=Current-Build;$arch='X86';$nativeArch=[Environment]::GetEnvironmentVariable('PROCESSOR_ARCHITECTURE','Machine');if($nativeArch -eq 'AMD64'){$arch='X64'}elseif($nativeArch -eq 'ARM64'){$arch='Arm64'}
  $jd=Find-Jd;$jdError='';$jdRunning=$false
- if($jd){$jdError=Check-JdPatches $jd;if(!$Sandbox){$jdRunning=@(Get-Process JDownloader2,javaw -ErrorAction SilentlyContinue|Where-Object {$_.Path -like ($jd+'\*')}).Count -gt 0}}
+ if($jd){$jdError=Check-JdPatches $jd;$jdRunning=Test-JdRunning $jd}
  $rows=@()
  foreach($c in $Profile.components){$ok=$true;$reason='Bereit';$warning=''
   if(!$Sandbox -and ($build -lt 22000 -or $arch -ne 'X64')){$ok=$false;$reason='Benötigt Windows 11 x64.'}
@@ -98,8 +130,10 @@ function Make-Plan {
    $reason='Optional. Ordner unter Profile festlegen.'
    if(!$Sandbox){if(!$Request -or !$Request.PSObject.Properties['searchFolder'] -or !$Request.searchFolder -or !(Test-Path -LiteralPath $Request.searchFolder -PathType Container)){$ok=$false;$reason='Unter Profile einen vorhandenen Ordner wählen und erneut prüfen.'}elseif((Get-Service WSearch -ErrorAction SilentlyContinue).Status -ne 'Running'){$ok=$false;$reason='Windows Search muss laufen.'}}
   }
-  if($c.id -eq 'jd-progress' -and $ok -and !(Test-Path -LiteralPath (Jd-ThemeJar $jd))){
-   $warning='Pinke Prozente und Trenner sind bereit. Für die Balkengrafik das BlackEye-Design in JDownloader installieren, JDownloader schließen und diese Option erneut anwenden.'
+  if($c.id -like 'jd-*' -and $ok -and !$Sandbox -and !(Test-JdBlackEyeInstalled $jd)){
+   if(!(Test-Path -LiteralPath (Join-Path $jd 'JDownloader.jar') -PathType Leaf) -or !(Find-JdJava $jd)){
+    $ok=$false;$reason='Für die BlackEye-Installation werden JDownloader.jar und eine Java-Laufzeit benötigt.'
+   }else{$warning='Studio lädt BlackEye automatisch über den JDownloader-Updater nach. Internetverbindung erforderlich.'}
   }
   $snapshot=$false;if($c.PSObject.Properties['snapshot']){$snapshot=[bool]$c.snapshot}
   $rows+=@{id=$c.id;name=$c.name;description=$c.description;default=[bool]$c.default;snapshot=$snapshot;available=$ok;status=$reason;warning=$warning}
@@ -349,14 +383,22 @@ function Apply-TaskbarPosition {
  [BpsNative]::SetAutoHide($auto)
 }
 function Apply-JdStyle([string]$jd){
- if(!$Sandbox -and @(Get-Process JDownloader2,javaw -ErrorAction SilentlyContinue|Where-Object {$_.Path -like ($jd+'\*')}).Count){throw 'JDownloader zuerst normal schließen; Downloads werden nicht beendet.'}
+ if(Test-JdRunning $jd){throw 'JDownloader zuerst normal schließen.'}
+ Install-JdBlackEye $jd
  $target=Safe-Child $jd 'cfg/laf/SyntheticaBlackEyeLookAndFeel.json';Set-JsonValues $target (Get-Content -Raw -LiteralPath (Asset 'assets/jd/laf.json')|ConvertFrom-Json)
- $gui=Safe-Child $jd 'cfg/org.jdownloader.settings.GraphicalUserInterfaceSettings.json';Set-JsonValues $gui (Get-Content -Raw -LiteralPath (Asset 'assets/jd/gui.json')|ConvertFrom-Json)
+ Select-JdBlackEye $jd
  $source=Asset 'assets/jd/my-pink-contrast';foreach($f in Get-ChildItem -LiteralPath $source -File -Recurse){$rel=$f.FullName.Substring($source.Length).TrimStart('\');Put-File $f.FullName (Safe-Child $jd ('themes/my-pink-contrast/'+$rel))}
 }
 function Find-JdJava([string]$jd){
  $bundled=Join-Path $jd 'jre/bin/java.exe'
  if(Test-Path -LiteralPath $bundled){return $bundled}
+ foreach($name in 'java','jre'){
+  $runtime=Join-Path $jd $name
+  if(Test-Path -LiteralPath $runtime){
+   $exe=Get-ChildItem -LiteralPath $runtime -Filter java.exe -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+   if($exe){return $exe.FullName}
+  }
+ }
  if($env:JAVA_HOME){
   $java=Join-Path $env:JAVA_HOME 'bin/java.exe'
   if(Test-Path -LiteralPath $java){return $java}
@@ -364,29 +406,84 @@ function Find-JdJava([string]$jd){
  $command=Get-Command java.exe -ErrorAction SilentlyContinue
  if($command){return $command.Source}
 }
+function Select-JdBlackEye([string]$jd){
+ $gui=Join-Path $jd 'cfg/org.jdownloader.settings.GraphicalUserInterfaceSettings.json'
+ $style=Get-Content -Raw -LiteralPath (Asset 'assets/jd/gui.json')|ConvertFrom-Json
+ if(Test-Path -LiteralPath $gui){
+  $current=Get-Content -Raw -LiteralPath $gui|ConvertFrom-Json
+  if($current.PSObject.Properties['lookandfeeltheme'] -and $current.lookandfeeltheme -eq $style.lookandfeeltheme){return}
+ }
+ Set-JsonValues $gui $style
+}
+function Install-JdBlackEye([string]$jd){
+ if($Sandbox -or (Test-JdBlackEyeInstalled $jd)){return}
+ $java=Find-JdJava $jd
+ $launcher=Join-Path $jd 'JDownloader.jar'
+ if(!$java -or !(Test-Path -LiteralPath $launcher -PathType Leaf)){throw 'Für BlackEye werden JDownloader.jar und Java benötigt.'}
+ Log 'JDownloader: BlackEye wird über den JDownloader-Updater installiert.'
+ # The vendor updater can update its launcher and Core.jar, so run it in a separate directory.
+ $stage=Safe-Child $RunFolder 'jd-blackeye-updater'
+ [IO.Directory]::CreateDirectory($stage)|Out-Null
+ try{
+  Copy-Item -LiteralPath $launcher -Destination $stage
+  $arguments='-Djava.awt.headless=true -Dforce_update_https=true -jar JDownloader.jar -install synthetica-themes -forceupdate -exitafterupdate -norestart'
+  # Older launchers first update themselves and exit. Give the updated launcher a second pass.
+  foreach($attempt in 1,2){
+   $p=Start-Process -FilePath $java -ArgumentList $arguments -WorkingDirectory $stage -WindowStyle Hidden -PassThru `
+     -RedirectStandardOutput (Join-Path $RunFolder "jd-update-$attempt.log") `
+     -RedirectStandardError (Join-Path $RunFolder "jd-update-$attempt-detail.log")
+   try{
+    $null=$p.Handle
+    if(!$p.WaitForExit(240000)){$p.Kill();$p.WaitForExit();throw 'Zeitlimit beim Download von BlackEye erreicht.'}
+   }finally{$p.Dispose()}
+   if(Test-JdBlackEyeInstalled $stage){break}
+  }
+  if(!(Test-JdBlackEyeInstalled $stage)){throw 'Der JDownloader-Updater konnte BlackEye nicht installieren. Details stehen in den jd-update-Protokollen der Sicherung.'}
+  $metadataName='libs/laf/synthetica-themes.dep.json'
+  $metadata=Get-Content -Raw -LiteralPath (Safe-Child $stage $metadataName)|ConvertFrom-Json
+  $files=@($metadata.installed.hashes.PSObject.Properties)
+  if($metadata.artefact -ne 'com.jyloo/synthetica-themes' -or 'syntheticaBlackEye.jar' -notin $files.Name){throw 'Der Updater hat kein gültiges BlackEye-Paket bereitgestellt.'}
+  foreach($entry in $files){
+   if($entry.Name -notmatch '^synthetica[A-Za-z0-9]+\.jar$' -or (Hash (Safe-Child $stage ('libs/laf/'+$entry.Name))) -ne $entry.Value){throw ('Ungültige JDownloader-Designdatei: '+$entry.Name)}
+  }
+  if(Test-JdRunning $jd){throw 'JDownloader zuerst normal schließen.'}
+  foreach($name in @($metadataName)+@($files|ForEach-Object {'libs/laf/'+$_.Name})){
+   $destination=Safe-Child $jd $name
+   if(!(Test-Path -LiteralPath $destination)){Put-File (Safe-Child $stage $name) $destination}
+  }
+  $installed=@(Get-JdExtensions $jd)
+  if('synthetica-themes' -notin $installed){Write-Text (Jd-ExtensionsFile $jd) (ConvertTo-Json -Compress -InputObject ($installed+@('synthetica-themes')))}
+ }finally{
+  for($retry=0;$retry -lt 4 -and [IO.Directory]::Exists($stage);$retry++){
+   try{[IO.Directory]::Delete($stage,$true)}catch{
+    if($retry -lt 3){Start-Sleep -Milliseconds 500}
+    else{Log 'Der temporäre JDownloader-Updater-Ordner konnte nicht vollständig bereinigt werden.'}
+   }
+  }
+ }
+}
 function New-JdCore([string]$inputJar){
  $java=Find-JdJava (Split-Path $inputJar)
- if(!$java){throw 'JDownloader benötigt für die Fortschrittsanpassung Java 17 oder neuer mit Java-Compiler-Modul.'}
+ if(!$java){throw 'JDownloader benötigt für die Fortschrittsanpassung eine Java-Laufzeit.'}
  $progress=Join-Path $RunFolder 'jd-progress.jar'
  $output=Join-Path $RunFolder 'jd-columns.jar'
- $asm=Asset 'assets/jd/asm-9.7.1.jar'
- & $java -cp $asm (Asset 'assets/jd/PatchProgress.java') $inputJar $progress | Out-Host
+ $classpath=(Asset 'assets/jd/asm-9.7.1.jar')+';'+(Asset 'assets/jd/patch-tools')
+ & $java -cp $classpath PatchProgress $inputJar $progress | Out-Host
  if($LASTEXITCODE){throw 'Die JDownloader-Prozentanzeige konnte nicht vorbereitet werden.'}
- & $java -cp $asm (Asset 'assets/jd/PatchDividers.java') $progress $output (Asset 'assets/jd/patch-3.bin') | Out-Host
+ & $java -cp $classpath PatchDividers $progress $output (Asset 'assets/jd/patch-3.bin') | Out-Host
  if($LASTEXITCODE){throw 'Die JDownloader-Spaltentrenner konnten nicht vorbereitet werden.'}
  return $output
 }
 function Apply-JdProgress([string]$jd){
- if(!$Sandbox -and @(Get-Process JDownloader2,javaw -ErrorAction SilentlyContinue|Where-Object {$_.Path -like ($jd+'\*')}).Count){throw 'JDownloader zuerst normal schließen.'}
+ if(Test-JdRunning $jd){throw 'JDownloader zuerst normal schließen.'}
  $errorText=Check-JdPatches $jd;if($errorText){throw $errorText}
+ Install-JdBlackEye $jd
+ $errorText=Check-JdPatches $jd;if($errorText){throw $errorText}
+ if(!(Test-Path -LiteralPath (Jd-ThemeJar $jd) -PathType Leaf)){throw 'BlackEye fehlt. Die Fortschrittsanpassung benötigt das installierte Design.'}
  $patches=Get-Content -Raw -LiteralPath (Asset 'assets/jd/patches.json')|ConvertFrom-Json
  $generated=@('assets/jd/patch-0.bin','assets/jd/patch-1.bin','assets/jd/patch-2.bin')
  foreach($group in $patches|Group-Object jar){
   $file=Safe-Child $jd $group.Name
-  if($file -eq (Jd-ThemeJar $jd) -and !(Test-Path -LiteralPath $file)){
-   Log 'JDownloader: Prozentzahlen und Trenner werden eingerichtet. Für die Balkengrafik das BlackEye-Design in JDownloader installieren, JDownloader schließen und diese Option erneut anwenden.'
-   continue
-  }
   $inputZip=[IO.Compression.ZipFile]::OpenRead($file)
   try {
    $pending=@($group.Group|Where-Object {(Zip-Hash $inputZip $_.entry) -ne $_.after})
@@ -424,6 +521,7 @@ function Apply-JdProgress([string]$jd){
   try{Copy-Item -LiteralPath $stage -Destination $replacement;[IO.File]::Replace($replacement,$file,$replacement+'.previous')}
   finally{foreach($temp in @($replacement,($replacement+'.previous'))){if(Test-Path -LiteralPath $temp){Remove-Item -LiteralPath $temp}}}
  }
+ Select-JdBlackEye $jd
 }
  function Swap-SystemFile([string]$staged,[string]$target,[string]$sddl){
  $allowed=Join-Path $env:windir 'SystemResources';$null=Safe-Child $allowed (Split-Path $target -Leaf)
