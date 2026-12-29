@@ -2,6 +2,8 @@
 
 Portables Tool für Windows 11 x64. Es richtet Windows und unterstützte Programme in Schwarz und **RGB 255, 0, 70** ein. Jede Karte lässt sich einzeln wählen und über die Sicherungen zurücknehmen.
 
+[Website und Download](https://error8x69-ux.github.io/BlackPinkStudio/)
+
 ## Nach einer Windows-Neuinstallation
 
 1. **BlackPinkStudio.exe** aus den [Releases](https://github.com/error8x69-ux/BlackPinkStudio/releases) herunterladen und starten.
