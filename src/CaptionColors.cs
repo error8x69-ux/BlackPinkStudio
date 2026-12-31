@@ -100,6 +100,12 @@ class PinkWindowChrome {
   if(count++<40)Log(name+" attribute "+attr+" -> "+color.ToString("X8"));
  }
   static void Disable(string why){File.WriteAllText(FileOf("disabled"),why);Reset();Log(why);}
+ static string GuardFailure(int initialDwm, int currentDwm, bool watchdogExited, bool disabled){
+  if(disabled)return "disabled by request";
+  if(watchdogExited)return "watchdog exited";
+  if(initialDwm!=currentDwm)return "DWM process changed";
+  return null;
+ }
  static Process Launch(string args){return Process.Start(new ProcessStartInfo(Application.ExecutablePath,args+(test?" test":"")){UseShellExecute=false,CreateNoWindow=true});}
  [STAThread]static void Main(string[] args){
   if(args.Length==2&&args[0]=="autohide"){
@@ -123,17 +129,20 @@ class PinkWindowChrome {
   using(var guard=new System.Threading.Mutex(true,"Local\\PinkWindowChrome"+test,out first)){
    if(!first||File.Exists(FileOf("disabled")))return;
    if(File.Exists(FileOf("running"))){Disable("unclean shutdown");return;}
-   int dwm=Service("dwm"),shell=Service("explorer");if(dwm==0||shell==0)return;
+   int dwm=Service("dwm");if(dwm==0)return;
    File.WriteAllText(FileOf("running"),Process.GetCurrentProcess().Id.ToString());
    var watch=Launch("watch "+Process.GetCurrentProcess().Id);
-   Log("started dwm="+dwm+" shell="+shell+" watch="+watch.Id);
+   Log("started dwm="+dwm+" watch="+watch.Id);
    var timer=new Timer{Interval=300};int ticks=0;
    Action clean=delegate{timer.Stop();Reset();File.Delete(FileOf("running"));};
    Microsoft.Win32.SystemEvents.SessionEnding+=delegate{clean();Application.Exit();};
    timer.Tick+=delegate{
     try{
-     if(File.Exists(FileOf("disabled"))||watch.HasExited||ticks++%4==0&&(Service("dwm")!=dwm||Service("explorer")!=shell)){
-      Disable("stopped by guard");Application.Exit();return;
+     // Explorer can restart independently. The next enumeration covers its new windows.
+     int currentDwm=ticks++%4==0?Service("dwm"):dwm;
+     string reason=GuardFailure(dwm,currentDwm,watch.HasExited,File.Exists(FileOf("disabled")));
+     if(reason!=null){
+      Disable(reason);Application.Exit();return;
      }
      foreach(var w in appliedBorders.Keys.ToArray())if(GetPropW(w,borderKey)==IntPtr.Zero)appliedBorders.Remove(w);
      EnumWindows(Paint,IntPtr.Zero);

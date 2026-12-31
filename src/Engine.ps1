@@ -337,8 +337,10 @@ function Apply-NavigationIcons {
  }
 }
 function Apply-CaptionColors {
- $target=Join-Path $Data 'WindowChrome/PinkWindowChrome.exe'
  $source=Asset 'assets/helpers/PinkWindowChrome.exe'
+ $sourceHash=Hash $source
+ # Stage upgrades alongside the active copy. The next sign-in starts the new version.
+ $target=Join-Path $Data ('WindowChrome/'+$sourceHash.Substring(0,16)+'/PinkWindowChrome.exe')
  $runPath='Software\Microsoft\Windows\CurrentVersion\Run'
  $command='"'+$target+'"'
  $disabled=Join-Path (Split-Path $target) 'disabled'
@@ -349,17 +351,17 @@ function Apply-CaptionColors {
    throw 'Den früheren Titelleisten-Helfer zuerst über Sicherungen zurücknehmen.'
   }
   $running=@(Get-Process PinkWindowChrome -ErrorAction SilentlyContinue|Where-Object Path -eq $target).Count -gt 0
+  if($running -and (Hash $target) -ne $sourceHash){throw 'Der aktive Titelleisten-Helfer stimmt nicht mit dem Studio-Paket überein.'}
   if($running -and $run.PSObject.Properties['BlackPinkWindowChrome'] -and $run.BlackPinkWindowChrome -eq $command -and !(Test-Path -LiteralPath $disabled)){
    Log 'Pinke Fensterränder und schwarze Titelleisten sind bereits aktiv.'
    return
   }
-  if($running -and (Hash $target) -ne (Hash $source)){throw 'Vorhandenen Titelleisten-Helfer zuerst beenden.'}
  }
- if(!(Test-Path -LiteralPath $target) -or (Hash $target) -ne (Hash $source)){Put-File $source $target}
+ if(!(Test-Path -LiteralPath $target) -or (Hash $target) -ne $sourceHash){Put-File $source $target}
  if(!$running){
   $null=Backup-File $disabled
   if(Test-Path -LiteralPath $disabled){Remove-Item -LiteralPath $disabled}
-  Record @{kind='windowChromeHelper';path=$target;hash=(Hash $target)}
+  Record @{kind='windowChromeHelper';path=$target;hash=$sourceHash}
  }
  Set-Registry @{path=$runPath;name='BlackPinkWindowChrome';kind='String';value=$command}
  Log 'Pinke Fensterränder und schwarze Titelleisten starten bei der nächsten Anmeldung.'

@@ -155,16 +155,24 @@ Case 'Detect tampered package assets' {
 }
 Case 'Window chrome and original system icons roundtrip' {
  $sandbox=Join-Path $testRoot 'window-chrome';$data=Join-Path $sandbox 'installed'
+ $legacy=Join-Path $data 'WindowChrome/PinkWindowChrome.exe'
+ [IO.Directory]::CreateDirectory((Split-Path $legacy))|Out-Null
+ [IO.File]::WriteAllText($legacy,'previous helper')
+ $legacyHash=Hash $legacy
  $r=Engine 'Apply' $sandbox @('caption-colors','system-icons') @{}
  Assert ($r.exit -eq 0) ($r.output -join [Environment]::NewLine)
- $helper=Join-Path $data 'WindowChrome/PinkWindowChrome.exe'
- Assert ((Hash $helper) -eq (Hash (Join-Path $payload 'assets/helpers/PinkWindowChrome.exe'))) 'Wrong caption helper'
  $registry=Get-ChildItem (Join-Path $data 'registry') -File
- Assert (@($registry|Where-Object Name -Like '*BlackPinkWindowChrome*').Count -eq 1) 'No autostart'
+ $autostart=@($registry|Where-Object Name -Like '*BlackPinkWindowChrome*')
+ Assert ($autostart.Count -eq 1) 'No autostart'
+ $entry=Get-Content -Raw -Encoding UTF8 $autostart[0].FullName|ConvertFrom-Json
+ $helper=$entry.value.Trim('"')
+ Assert ((Hash $helper) -eq (Hash (Join-Path $payload 'assets/helpers/PinkWindowChrome.exe'))) 'Wrong caption helper'
+ Assert ((Hash $legacy) -eq $legacyHash) 'Upgrade changed the previous helper'
  Assert (@($registry|Where-Object Name -Like '*Explorer_Shell_Icons*').Count -eq 7) 'Missing shell icons'
  $undo=Engine 'Rollback' $sandbox @() @{backupPath=$r.status.backup}
  Assert ($undo.exit -eq 0) ($undo.output -join [Environment]::NewLine)
  Assert (!(Test-Path $helper)) 'Helper was not removed'
+ Assert ((Hash $legacy) -eq $legacyHash) 'Rollback changed the previous helper'
  Assert (@(Get-ChildItem (Join-Path $data 'registry') -File).Count -eq 0) 'Registry fixtures were not restored'
 }
 Add-Type -LiteralPath (Join-Path $root 'src/Native.cs')
